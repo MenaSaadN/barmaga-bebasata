@@ -131,6 +131,7 @@ h1:focus,h2:focus{outline:0}
 /* ===== الفيديوهات: حط لينك يوتيوب قدام رقم الدرس. ينفع أكتر من فيديو للدرس الواحد =====
    مثال:  '1-1': [['من الأربعينات للسحابة وقانون مور','https://youtu.be/XXXXXXXXXXX']],            */
 const VIDEOS = {
+'1-1': [['تاريخ الكمبيوتر وقانون مور','https://youtu.be/z2T-nM-ueNw']],
 };
 
 const CH = [
@@ -527,9 +528,9 @@ const VS={
  {t:'عشان النتيجة تبقى صح',k:'cd',w:1,i:[['tgt','غيّر حاجة واحدة','لو غيّرت كذا حاجة، مش هتعرف أنهي اللي فرقت'],['users','عينة كافية','حدد المقياس الأول، واجمع زوار كفاية قبل ما تحكم']]},
  {k:'key',t:'مفيش موقع بيطلع مثالي من أول مرة. تغيير، وقياس، وتكرار.'}]};
 function lesson(l){
-  const i=L.indexOf(l),a=L[i-1],b=L[i+1],c=CH[l.id[0]-1],v=vids(l.id),lv=LOCAL[l.id],V=$('lesson-view');
+  const i=L.indexOf(l),a=L[i-1],b=L[i+1],c=CH[l.id[0]-1],lv=LOCAL[l.id],v=lv&&/claude/.test(location.hostname)?[]:vids(l.id),V=$('lesson-view');
   V.innerHTML=`<header class="hi"><div><h1 tabindex="-1">${l.t}</h1><small>الفصل ${c[0]}، صفحة ${l.p} في الكتاب${v.length||lv?'':'. الفيديو هينزل قريبًا.'}</small></div><img src="t-up.webp" alt="" width="1020" height="900"></header>
-  ${v.map(([t,id])=>`<a class="vid" data-yt="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span>${PLAY}${t}</span></a>`).join('')}${lv&&!v.length?`<button type="button" class="vid" id="lv"><img src="${lv[1]}" alt=""><span>${PLAY}${lv[0]}</span></button>`:''}
+  ${v.map(([t,id])=>`<a class="vid" data-yt="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${lv?`<img src="${lv[1]}" alt="">`:''}<span>${PLAY}${t}</span></a>`).join('')}${lv&&!v.length?`<button type="button" class="vid" id="lv"><img src="${lv[1]}" alt=""><span>${PLAY}${lv[0]}</span></button>`:''}
   <div class="pg lines">  <div class="wd" role="tablist"><button type="button" role="tab" id="t1" aria-controls="p1">الملخص</button><button type="button" role="tab" id="t2" aria-controls="p2">الأسئلة (${Q[l.id].length})</button></div>
   <section id="p1" role="tabpanel" aria-labelledby="t1">${visual(l.id)}<button type="button" class="btn" id="toq">حل أسئلة الدرس</button></section>
   <section id="p2" role="tabpanel" aria-labelledby="t2"></section>
