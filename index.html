@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البرمجة ببساطة</title>
+<link rel="icon" href="icon.png"><link rel="canonical" href="https://menasaadn.github.io/barmaga-bebasata/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://menasaadn.github.io/barmaga-bebasata/"><meta property="og:title" content="البرمجة ببساطة | بكالوريا"><meta property="og:description" content="شرح مجاني لكتاب البرمجة والذكاء الاصطناعي: 14 درس بملخص وأسئلة وامتحان، مع بشمهندس مينا سعد."><meta property="og:image" content="https://menasaadn.github.io/barmaga-bebasata/cover.jpg"><meta property="og:locale" content="ar_EG">
+<meta name="description" content="شرح مجاني لكتاب البرمجة والذكاء الاصطناعي لطلاب البكالوريا: ملخصات وأسئلة وامتحان، مع بشمهندس مينا سعد.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* الكراسة: كل ارتفاع هنا مضاعف --u عشان الكلام يقعد على السطر */
+:root{color-scheme:light;--chalk:#eef1ea;--yel:#f6df83;--dust:rgb(238 241 234/.3);--wood:linear-gradient(rgb(38 19 7/.5),rgb(38 19 7/.62)),url(plank.jpg) 0 0/1920px 170px;--u:38px;--m:66px;--g:16px;
+--desk:#3c6e80;--paper:#fff;--rule:#cfe0f3;--mar:#f0929c;
+--ink:#1d2b57;--pen:#1c3fae;--soft:#566079;--red:#c4182a;--hl:#ffe777}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#1f4452 url(board.jpg) center/cover}
+body{margin:0;background:#1f4452;color:var(--ink);font:400 18px/var(--u) "Playpen Sans Arabic","Segoe Print",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0;border:0}ul,ol{list-style:none}h1,h2,h3{font-weight:700;line-height:var(--u);color:var(--pen)}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:20px}b{font-weight:700}small{font-size:15px;color:var(--soft)}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;border:0;background:none;padding:0}img,svg{display:block}
+:focus-visible{outline:3px solid var(--red);outline-offset:0;border-radius:6px}[hidden]{display:none!important}bdi,.en{direction:ltr;unicode-bidi:isolate}
+.lines{background:repeating-linear-gradient(transparent 0 calc(var(--u) - 2px),var(--rule) calc(var(--u) - 2px) var(--u)) 0 -6px,var(--paper)}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* زرار مرسوم بالقلم ومتلوّن بالهايلايتر: 46 + 30 = سطرين */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;margin-block:15px;padding:0 24px;border:2.5px solid var(--ink);border-radius:240px 18px 220px 16px/18px 220px 16px 240px;background:var(--hl);color:var(--ink);font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}
+.lnk{display:inline-flex;align-items:center;height:var(--u);color:var(--pen);font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.hl{background:linear-gradient(transparent 14%,var(--hl) 14% 86%,transparent 86%);padding-inline:6px;margin-inline:-6px}
+.red{color:var(--red)}.soft{color:var(--soft)}.gap{margin-top:var(--u)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:6;background:var(--wood);border-bottom:7px solid #3a2210;box-shadow:0 5px 10px rgb(0 0 0/.35);padding:8px 24px;color:var(--chalk);line-height:44px}
+.bar>div{max-width:1240px;margin:auto;display:grid;grid-template-columns:170px minmax(0,520px);gap:28px;align-items:center}
+.bar a{font-weight:700;font-size:22px;color:var(--yel);text-decoration:none;white-space:nowrap}
+.fld input{display:block;width:100%;height:44px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);padding:0 14px}
+::placeholder{color:var(--soft);opacity:1;font-weight:400}input[type=search]{appearance:none}
+.desk{max-width:1288px;margin:auto;padding:26px 24px 60px;display:grid;grid-template-columns:170px minmax(0,1fr) 260px;gap:28px;align-items:start}
+/* كلام الطباشير على السبورة */
+.side,.rail,.hi{--ink:var(--chalk);--pen:var(--yel);--soft:#c3d0d0;--red:var(--yel);--rule:var(--dust);color:var(--chalk)}
+.side{position:sticky;top:94px}.side a{display:flex;align-items:center;gap:12px;height:46px;font-weight:500;text-decoration:none}.side a:hover{color:var(--yel)}
+.side a[aria-current]{color:var(--yel);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:9px}
+/* ورقة الكراسة */
+.pg{padding:var(--u) calc(var(--m) + var(--g)) calc(var(--u)*2) 34px;position:relative;border-radius:4px;box-shadow:0 5px 14px rgb(0 0 0/.3)}
+.pg::before{content:"";position:absolute;inset-block:0;inset-inline-start:var(--m);width:2px;background:var(--mar)}
+.tabs5{display:none}
+@media(max-width:1060px){.desk{grid-template-columns:150px minmax(0,1fr)}.rail{grid-column:2}.bar>div{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:760px){:root{--m:44px;--g:10px}html{scroll-padding-top:84px}body{font-size:17px}h1{font-size:25px}
+ .bar{padding:6px 14px}.bar>div{grid-template-columns:auto minmax(0,1fr);gap:14px}.bar a{font-size:19px}
+ .desk{grid-template-columns:minmax(0,1fr);padding:18px 10px 110px}.rail{grid-column:1;padding-inline:8px}.side{display:none}.pg{padding-left:14px}
+ .tabs5{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;z-index:6;background:var(--wood);color:var(--chalk);border-top:6px solid #3a2210;padding-bottom:env(safe-area-inset-bottom,0px)}
+ .tabs5 a{display:grid;justify-items:center;padding:7px 2px 4px;font-size:14px;line-height:1.6;text-decoration:none;font-weight:500}.tabs5 a[aria-current]{color:var(--yel);font-weight:700}}
+</style>
+<header class="bar"><div><a href="#home">البرمجة ببساطة</a><label class="fld"><input id="gs" type="search" placeholder="دوّر: قانون مور، التشفير…" aria-label="دوّر في الدروس" autocomplete="off"></label></div></header>
+<div class="desk">
+<nav class="side" id="side" aria-label="أقسام الموقع"></nav>
+<main>
+<style>
+.hi{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;align-items:end;border-bottom:3px solid var(--dust);margin-bottom:26px}.hi>div{padding-bottom:12px;align-self:center}.hi h1{font-size:clamp(27px,3.6vw,40px);line-height:1.5}.hi img{width:100%;height:auto;transform:scaleX(-1)}.hi .btn{--ink:#2a2410;border-color:#fff8dc;background:#ffd84d}
+@media(max-width:480px){.hi{grid-template-columns:minmax(0,1fr) 116px;gap:4px}}
+/* الاختيار: دايرة بالقلم الأحمر حوالين الكلمة */
+.wd button::after{content:"";position:absolute;inset:3px -13px 1px;border:2.5px solid var(--red);border-radius:52% 48% 55% 45%/58% 50% 50% 42%;opacity:0;rotate:-1.5deg;pointer-events:none}
+.wd{display:flex;flex-wrap:wrap;gap:0 34px;padding-inline:13px;margin-block:var(--u)}.wd button{position:relative;height:var(--u);font-weight:500;color:var(--soft)}.wd [aria-pressed=true],.wd [aria-selected=true]{color:var(--pen);font-weight:700}.wd [aria-pressed=true]::after,.wd [aria-selected=true]::after{opacity:1}
+@media(max-width:480px){.wd{gap:0 21px;padding-inline:9px;font-size:16px}.wd button::after{inset-inline:-9px}}
+.mg{position:absolute;top:0;inset-inline-start:calc((var(--m) + var(--g))*-1);width:var(--m);display:grid;place-items:center;height:var(--u)}
+</style>
+<div id="home-view">
+  <section class="hi" id="hi"><div><h1>أهلًا في الفصل</h1><p>كتاب البرمجة والذكاء الاصطناعي مشروح بالمصري: 14 درس بملخص وأسئلة وامتحان، ومجاني كله.</p><a class="btn" id="go" href="#lesson-1-1"></a></div><img src="t-show.webp" width="1020" height="900" alt="رسمة بشمهندس مينا سعد"></section>
+  <div class="pg lines">
+  <div id="res" hidden></div>
+  <div id="hm"><h2>فصول الكتاب</h2><ul class="ls" id="chs"></ul><p class="red" style="margin-top:calc(var(--u)*2)"><b>سؤال النهارده</b></p><div id="dq"></div></div>
+</div></div>
+<style>
+h1:focus,h2:focus{outline:0}
+/* الفهرس */
+.map section{position:relative;margin-top:var(--u)}.map section+section{margin-top:calc(var(--u)*2)}.pg>.wd:first-child{margin-top:0}.map .doo{fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;position:absolute;left:0;top:calc(var(--u)*-.5);width:112px;height:calc(var(--u)*2.2)}.map h2{padding-left:120px}
+.ls li{position:relative}.ls a{display:flex;gap:10px;text-decoration:none;font-weight:500}.ls a:hover span{color:var(--pen);text-decoration:underline;text-underline-offset:6px}.ls a>i{flex:1 0 16px;height:var(--u);background:radial-gradient(circle,var(--soft) 1.4px,transparent 1.9px) 0 24px/9px 4px repeat-x}.ls small{line-height:var(--u);white-space:nowrap}
+.no{font-weight:700;color:var(--red);font-size:19px}.tk{display:inline-block;width:26px;height:22px;fill:none;stroke:var(--red);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-inline-start:6px;flex:none}
+.vid{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:16/9;margin:0 0 26px;background:#16303a;color:#fff;text-decoration:none;font-weight:700;font-size:20px;text-align:center;border-radius:6px;overflow:hidden;box-shadow:0 5px 14px rgb(0 0 0/.3)}.vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vid>span{position:relative;background:rgb(12 26 33/.82);padding:14px 26px 8px;border-radius:12px}.vid svg{width:62px;margin:0 auto 4px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vc{margin:-22px 0 14px;font-size:15px;color:#c3d0d0}
+.nx{display:flex;justify-content:space-between;margin-top:calc(var(--u)*2)}.nx a:last-child{margin-inline-start:auto}
+.qz h2{font-size:21px}.op button{display:flex;gap:12px;width:100%;text-align:start;font-weight:500;line-height:var(--u)}.op{margin-top:var(--u);display:grid}.op s{flex:none;text-decoration:none;width:30px;height:30px;margin-top:3px;border:2px solid var(--soft);border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1}
+.op button:hover:not(:disabled) s{border-color:var(--pen);color:var(--pen)}.op button:disabled{cursor:default;color:inherit}.op [aria-pressed=true]{color:var(--pen);font-weight:700}.op [aria-pressed=true] s{background:var(--pen);border-color:var(--pen);color:var(--paper)}
+.op .ok span{background:linear-gradient(transparent 12%,var(--hl) 12% 88%,transparent 88%);background-size:100% var(--u);padding-inline:6px}.op .bad span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.5px}.op .tk{margin-top:8px}
+.ft{min-height:calc(var(--u)*4);color:var(--red);font-weight:500}.ft p{padding-top:0}
+.sco{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;color:var(--red);font-weight:500}.sco strong{font-size:30px;height:calc(var(--u)*2);display:grid;place-items:center;padding-inline:28px;position:relative}.sco strong::after{content:"";position:absolute;inset:4px 0;border:3.5px solid var(--red);border-radius:52% 48% 56% 44%/56% 50% 50% 44%;rotate:-3deg}
+.end .a{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.rev li{margin-top:var(--u)}.rev b{display:block}
+.pick label{display:flex;gap:12px;align-items:center;height:auto;min-height:var(--u)}.pick input{appearance:none;width:24px;height:24px;flex:none;margin:0;border:2.5px solid var(--pen);border-radius:5px 7px 4px 6px;position:relative}.pick input:checked::after{content:"";position:absolute;left:7px;top:-7px;width:9px;height:20px;border:solid var(--red);border-width:0 4px 4px 0;rotate:40deg;border-radius:2px}
+.pick legend{font-weight:700;color:var(--pen);font-size:20px}.pick .r{display:flex;flex-wrap:wrap;gap:0 34px;margin-top:var(--u)}.pick .r legend{float:inline-start}
+.ab img{width:min(100%,418px);height:auto;aspect-ratio:1;border:9px solid #fff;outline:1.5px solid var(--rule);margin-bottom:var(--u)}
+</style>
+<style>
+/* الملخص المرسوم */
+.z+.z,.z+.zk,.zk+.btn{margin-top:var(--u)}.z h2 .en{font-size:16px;font-weight:400;color:var(--red);margin-right:14px;display:inline-block}
+.k0{--k:#1c3fae;--f:#dbe8ff}.k1{--k:#c4182a;--f:#ffdedf}.k2{--k:#1d7044;--f:#d8efdc}.k3{--k:#a34a05;--f:#ffe6c4}.k4{--k:#6a3fa8;--f:#eadffa}
+.zi{width:52px;height:52px;padding:10px;flex:none;border-radius:52% 48% 55% 45%/55% 50% 50% 45%;background:var(--f);fill:none;stroke:var(--k);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zs,.zc,.zv,.zt{display:grid;gap:12px;margin-top:8px;line-height:28px;font-size:17px}.zs>li,.zc>li,.zv>div,.zt>div{background:var(--paper);border:2.2px solid var(--ink);border-radius:14px 10px 15px 9px/10px 15px 9px 14px;padding:12px}
+.zs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px}.zs>li{position:relative;display:grid;gap:8px;align-content:start;justify-items:start}.zs em{display:block;font-style:normal;color:var(--red);font-size:15px;line-height:24px}
+.zs>li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-21px;top:50%;width:11px;height:11px;border:solid var(--red);border-width:0 0 3px 3px;rotate:45deg}
+.zs:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.zc{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.zc.w{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}.zc:has(>:nth-child(4):last-child):not(.w){grid-template-columns:repeat(2,minmax(0,1fr))}.zc>li{display:grid;justify-items:center;align-content:start;text-align:center;gap:6px}.zc small{line-height:24px;color:var(--red)}
+.zv{grid-template-columns:repeat(2,minmax(0,1fr))}.zv>div{border-color:var(--k);background:var(--paper)}.zv b{color:var(--k);display:block;font-size:19px;margin-top:6px}.zv li{position:relative;padding-inline-start:18px;margin-top:4px}.zv li::before{content:"";position:absolute;inset-inline-start:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--k)}
+.zt{grid-template-columns:repeat(2,minmax(0,1fr))}.zt>div{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:center;align-content:start}.zt p{grid-column:1/-1;margin-top:4px}.zt i{font-style:normal;color:var(--red)}
+.dr{display:block;width:100%;max-width:470px;margin:8px auto 0;background:var(--paper);border:2.2px solid var(--ink);border-radius:14px 10px 15px 9px/10px 15px 9px 14px;padding:10px}.dr text{text-anchor:middle;fill:var(--ink);direction:rtl;font-weight:500}.dr .h{font-weight:700}.dr .r{fill:#c4182a;font-weight:700}.dr .wt{fill:#fff}.dr .g2{fill:#1d7044;font-weight:700}
+.dr .b{fill:var(--f);stroke:var(--k);stroke-width:2.2}.dr .a{fill:none;stroke:var(--k);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.dr .ds{stroke-dasharray:6 6}.dr .th{stroke-width:.9;opacity:.6}.dr .g{fill:none;stroke:var(--k);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mn{width:120px;height:70px}.zp{background:var(--paper);max-width:470px;margin:8px auto 0;line-height:30px;text-align:center}.zn{color:var(--red);font-weight:500;margin-top:6px}
+.zq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:8px}.zq b{border:2.5px solid var(--pen);border-radius:12px 9px 13px 8px;padding:7px 16px 3px;background:#dbe8ff;font-size:19px}.zq i{font-style:normal;font-weight:700;font-size:28px;color:var(--red)}
+.zj{margin:8px auto 0;max-width:470px;background:#16303a;color:#eef1ea;border-radius:10px;padding:14px 20px;font:500 16px/1.7 ui-monospace,Consolas,monospace;overflow-x:auto}
+.zk{display:flex;gap:14px;align-items:center;background:var(--hl);border:2.5px solid var(--ink);border-radius:18px 12px 20px 10px/12px 20px 10px 18px;padding:14px 16px;line-height:32px}.zk .zi{background:#fff}
+@media(max-width:620px){.zs,.zs:has(>:nth-child(4):last-child),.zt,.zv{grid-template-columns:minmax(0,1fr)}.zs{gap:22px}.zs>li{grid-template-columns:52px minmax(0,1fr);gap:12px}.zs>li:not(:last-child)::after{inset:auto 0 -18px;margin:auto;rotate:-45deg}.zc{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.zc>li{padding:10px 6px}.zc.w>li:not(:has(.mn)){grid-template-columns:52px minmax(0,1fr);column-gap:12px;justify-items:start;text-align:start;padding:12px}.zc.w>li:not(:has(.mn)) .zi{grid-row:1/4}.zc.w>li:not(:has(.mn))>:not(.zi){grid-column:2}.dr{padding:4px}}
+</style>
+<div id="lessons" class="pg lines" hidden><h1 tabindex="-1"><span class="hl">الفهرس</span></h1><div class="map" id="map"></div></div>
+<div id="about" class="ab pg lines" hidden><img src="mina.jpg" width="858" height="858" alt="صورة المهندس مينا سعد"><h1 tabindex="-1">بشمهندس مينا سعد</h1><p class="red">مهندس برمجيات وأنظمة مدمجة</p>
+  <p class="gap">بشرح هنا كتاب البرمجة والذكاء الاصطناعي مجانًا. في كل درس ببدأ بالفكرة ومثال من حياتك، وبعدها نوصل للتعريف والمصطلح.</p><p class="gap">بشتغل بـ:</p><p class="en" lang="en" style="text-align:right">C, C++, Python, Linux, STM32, RTOS, Flutter, Firebase</p>
+  <a class="btn" href="https://www.linkedin.com/in/mina-saad-nazier-es/" target="_blank" rel="noopener">شغلي على لينكد إن</a></div>
+<div id="lesson-view" hidden></div>
+</main>
+<style>
+.rail{line-height:34px;--u:34px;font-size:17px}.rail>*{margin-top:var(--u);padding-top:16px;border-top:3px solid var(--dust)}.rail>:first-child{padding-top:0;border:0}.rail>:first-child{margin-top:0}.rail li a{text-decoration:none}.rail li a:hover{text-decoration:underline;text-underline-offset:6px}
+.bx{display:flex;flex-wrap:wrap;gap:0 6px}.bx i{height:var(--u);display:grid;place-items:center}.bx i::before{content:"";width:21px;height:21px;border:2.2px solid var(--pen);border-radius:4px 6px 4px 5px}.bx .d::before{background:linear-gradient(var(--red),var(--red)) center/70% 70% no-repeat}
+.rail ol{counter-reset:r}.rail ol li{counter-increment:r;padding-inline-start:30px;position:relative}.rail ol li::before{content:counter(r) ")";position:absolute;inset-inline-start:0;color:var(--red);font-weight:700}
+.who{display:flex;gap:16px;text-decoration:none}.who img{width:calc(var(--u)*2);height:calc(var(--u)*2);object-fit:cover;object-position:58% 26%;border:4px solid #fff;outline:1.5px solid var(--rule);flex:none}.who small{display:block;line-height:var(--u)}.fn{font-size:15px;color:var(--soft)}
+.rail .ls li{padding-inline-start:34px}.rail .ls .mg{color:var(--yel);inset-inline-start:0;width:26px}.rail .ls a>i,.rail .ls small{display:none}.rail .ls [aria-current] span{color:var(--yel);font-weight:700}
+</style>
+<aside class="rail" id="rail"></aside>
+</div>
+<nav class="tabs5" id="tabs" aria-label="تنقل سريع"></nav>
+<script>
+{
+/* ===== الفيديوهات: حط لينك يوتيوب قدام رقم الدرس. ينفع أكتر من فيديو للدرس الواحد =====
+   مثال:  '1-1': [['من الأربعينات للسحابة وقانون مور','https://youtu.be/XXXXXXXXXXX']],            */
+const VIDEOS = {
+};
+
+const CH = [
+ ['1','تكنولوجيا المعلومات والمجتمع','من أول كمبيوتر لحد الذكاء الاصطناعي وأخلاقياته.'],
+ ['2','الأمن السيبراني','إزاي بياناتك بتتحمي، وإيه اللي يحصل لو اتسرقت.'],
+ ['3','تطبيقات الويب','إيه اللي بيحصل من أول ما تفتح موقع لحد ما يظهر قدامك.'],
+ ['4','تصميم الويب والوسائط','إزاي تعمل موقع الناس تفهمه وترجعله.']];
+
+/* ===== الدروس: [العنوان بالعربي، الشرح، المصطلح بالإنجليزي] ===== */
+const L = [
+{id:'1-1',p:4,t:'تطور تكنولوجيا المعلومات والتحول الاجتماعي',s:[
+ ['مراحل التطور','خمس مراحل: الكمبيوترات الأولى، ثم الكمبيوتر الشخصي، ثم الإنترنت، ثم الموبايل الذكي، ثم السحابة.','History of IT'],
+ ['قانون مور','عدد الترانزستورات على الشريحة بيتضاعف تقريبًا كل سنتين. دي ملاحظة لاتجاه، مش قانون فيزيا.',"Moore's Law"],
+ ['التغير الاجتماعي','شبكات التواصل، والتجارة الإلكترونية، والشغل والتعليم عن بُعد، والدفع من غير كاش.','Social change'],
+ ['تقنيات ناشئة','القيادة الذاتية، والحوسبة الطرفية، والواقع المعزز والافتراضي، والحوسبة الكمومية.','Emerging technologies']]},
+{id:'1-2',p:12,t:'كيف يعمل الذكاء الاصطناعي',s:[
+ ['الذكاء الاصطناعي','أنظمة بتعمل مهام محتاجة عادةً تفكير بشري، زي فهم الكلام أو التعرف على الصور.','Artificial intelligence'],
+ ['التعلم الآلي','بدل ما تكتب كل القواعد بإيدك، النظام بيتعلم الأنماط من أمثلة كتير.','Machine learning'],
+ ['التعلم العميق','شبكات عصبية فيها طبقات من الحسابات ورا بعض. كلمة «عميق» معناها إن الطبقات كتير.','Deep learning'],
+ ['الذكاء الاصطناعي التوليدي','بيطلّع محتوى جديد، زي نص أو صورة، من الأنماط اللي اتعلمها.','Generative AI']]},
+{id:'1-3',p:18,t:'الذكاء الاصطناعي في الحياة اليومية والصناعة',s:[
+ ['في الحياة اليومية','الترشيحات في تطبيقات الفيديو، والمساعد الصوتي، والترجمة، وفتح الموبايل بالوجه.','Daily life'],
+ ['في الصناعة','مساعدة الأطباء في قراءة الأشعة، ومتابعة المحاصيل، وكشف عيوب المنتجات، وتخطيط التوصيل.','Industry'],
+ ['نقاط القوة','سريع، ومش بيتعب، وبيلاقي أنماط في بيانات ضخمة.','Strengths'],
+ ['الاحتياطات','ممكن يغلط بثقة، ونتيجته على قد جودة البيانات. القرار المهم لازم إنسان يراجعه.','Precautions']]},
+{id:'1-4',p:24,t:'القضايا الأخلاقية للذكاء الاصطناعي',s:[
+ ['التحيز الخوارزمي','لو البيانات فيها ظلم لفئة، النظام ممكن يتعلم الظلم ده ويكرره.','Algorithmic bias'],
+ ['الخصوصية','المراقبة بالتعرف على الوجوه وجمع بيانات كتير، أحيانًا من غير ما الناس تعرف.','Privacy'],
+ ['الذكاء الاصطناعي القابل للتفسير','نقدر نفهم النظام أخد القرار ليه، ونحدد مين المسؤول لو غلط.','Explainable AI'],
+ ['المبادئ الأساسية','العدالة، والشفافية، وحماية الخصوصية، والمساءلة.','Core principles']]},
+{id:'2-1',p:31,t:'تقنيات التشفير والمصادقة',s:[
+ ['الاتصال الآمن بالمواقع','في الأول المتصفح والخادم بيتفقوا على مفتاح سري، وبعدها كل الكلام بينهم بيتشفر بيه.','HTTPS, TLS handshake'],
+ ['التشفير المتماثل','مفتاح واحد للقفل والفتح، وده بيخليه سريع.','Symmetric encryption'],
+ ['تشفير المفتاح العام','مفتاح معلن للقفل، ومفتاح خاص للفتح ما بيخرجش من عند صاحبه.','Public-key encryption'],
+ ['المصادقة','إثبات إنك إنت. التحقق بخطوتين بيطلب دليل تاني غير كلمة السر، زي كود على موبايلك.','Authentication, 2FA, MFA'],
+ ['التوقيع والشهادة الرقمية','التوقيع بيثبت مين اللي بعت وإن الكلام ما اتغيرش. والشهادة بتثبت إن المفتاح فعلًا بتاع الموقع.','Digital signature, certificate']]},
+{id:'2-2',p:38,t:'تصميم أمن الشبكات',s:[
+ ['جدار الحماية','زي حارس البوابة: بيسمح بالاتصالات أو يمنعها حسب قواعد محددة.','Firewall'],
+ ['الشبكة الخاصة الافتراضية','نفق مشفر بيوصلك بشبكة بعيدة كأنك جواها.','VPN'],
+ ['المنطقة المعزولة','مكان للخوادم اللي الناس بتدخلها من بره، بعيد عن الشبكة الداخلية.','DMZ'],
+ ['الدفاع في العمق','كذا طبقة حماية ورا بعض، لو واحدة وقعت التانية تحمي.','Defense in depth'],
+ ['انعدام الثقة','مفيش حد موثوق فيه تلقائيًا، حتى لو كان جوه الشبكة.','Zero trust']]},
+{id:'2-3',p:44,t:'الاستجابة للحوادث وإدارة المخاطر',s:[
+ ['الحادث الأمني','تسريب بيانات، أو تلاعب فيها، أو خدمة توقفت.','Security incident'],
+ ['خطوات الاستجابة','استعداد، ثم اكتشاف، ثم احتواء، ثم إزالة السبب، ثم استرجاع، ثم دروس مستفادة.','Incident response'],
+ ['تقييم المخاطر','درجة الخطر = التأثير × الاحتمال. ابدأ بالدرجة الأعلى.','Risk assessment']]},
+{id:'3-1',p:50,t:'البنية العامة لتطبيقات الويب',s:[
+ ['تطبيق الويب','برنامج بتستخدمه من المتصفح من غير ما تثبّته على جهازك.','Web application'],
+ ['الواجهة الأمامية','الجزء اللي بتشوفه وتتعامل معاه. زي صالة المطعم اللي بتاخد الطلب.','Frontend'],
+ ['الواجهة الخلفية','الجزء اللي بيفكر وينفذ. زي المطبخ اللي بيجهز الطلب.','Backend'],
+ ['قاعدة البيانات','الجزء اللي بيفتكر. زي المخزن اللي فيه المكونات.','Database']]},
+{id:'3-2',p:56,t:'طرق الاتصال في تطبيقات الويب',s:[
+ ['العميل والخادم','العميل هو المتصفح وبيطلب، والخادم بيرد عليه.','Client and server'],
+ ['لغة الكلام بينهم','بروتوكول متفق عليه للطلب والرد. النسخة الآمنة منه بتشفّر الكلام.','HTTP, HTTPS'],
+ ['أنواع الطلبات','نوع عشان تجيب بيانات، ونوع عشان تبعت بيانات.','GET, POST'],
+ ['أكواد الرد','200 معناه تمام، و404 معناه الصفحة مش موجودة، و500 معناه مشكلة في الخادم.','Status codes'],
+ ['تبادل البيانات','واجهة برمجية بتخلي برنامج يكلم برنامج، وشكل نصي بسيط لكتابة البيانات.','API, JSON']]},
+{id:'3-3',p:62,t:'أساسيات تكنولوجيا الواجهة الأمامية',s:[
+ ['الهيكل','بيحدد محتوى الصفحة: عناوين وفقرات وصور.','HTML'],
+ ['الشكل','بيحدد الألوان والمقاسات والمسافات.','CSS'],
+ ['التفاعل','بيخلي الصفحة ترد على المستخدم، زي رسالة تظهر لما يدوس زرار.','JavaScript'],
+ ['الهيكل الدلالي','تختار الوسم حسب معناه. ده بيساعد قارئ الشاشة ومحركات البحث.','Semantic HTML'],
+ ['التصميم المتجاوب','نفس الصفحة تظبط نفسها على الموبايل واللابتوب.','Responsive design'],
+ ['أطر العمل','أدوات بتوفر أجزاء جاهزة تبني بيها أسرع.','React, Vue, Next.js']]},
+{id:'4-1',p:68,t:'أنواع الوسائط وخصائصها',s:[
+ ['مقارنة الوسائط','التليفزيون، والراديو، والجرايد، والمواقع، وشبكات التواصل: كل واحد ليه سرعة وجمهور وشكل.','Media types'],
+ ['مميزات المواقع وحدودها','بتتحدّث في أي وقت وفيها تفاعل، بس محتاجة إنترنت ولازم الناس تعرف توصلها.','Strengths and limits'],
+ ['اختيار الوسيلة','اسأل: مين الجمهور؟ وعايز توصل إيه؟ وبسرعة قد إيه؟','Choosing media']]},
+{id:'4-2',p:74,t:'تصميم المعلومات وتجربة المستخدم',s:[
+ ['شخصية المستخدم','مستخدم متخيل ليه اسم وهدف، عشان تصمم لحد محدد مش «لكل الناس».','Persona'],
+ ['المخطط الهيكلي','رسمة بسيطة لمكان كل حاجة في الصفحة، قبل الألوان.','Wireframe'],
+ ['مبادئ التصميم الأربعة','التباين، والتكرار، والمحاذاة، والتقارب.','CRAP principles'],
+ ['التصميم المتمركز حول المستخدم','تفهم المستخدم، وتصمم، وتجرّب معاه، وتعدّل.','User-centered design']]},
+{id:'4-3',p:81,t:'أساليب تقييم المواقع الإلكترونية',s:[
+ ['التقييم النوعي والكمي','النوعي بيقولك «ليه» من كلام الناس، والكمي بيقولك «كام» من الأرقام.','Qualitative, quantitative'],
+ ['مشاهدات الصفحة','عدد المرات اللي الصفحة اتفتحت فيها.','Page views'],
+ ['معدل الارتداد','مؤشر لضعف التفاعل، وحسابه بيختلف من أداة للتانية.','Bounce rate'],
+ ['معدل التحويل','نسبة الزوار اللي عملوا المطلوب، زي شراء أو تسجيل.','Conversion rate'],
+ ['التقييم الإرشادي','خبير بيراجع الموقع على قايمة مبادئ معروفة لسهولة الاستخدام.','Heuristic evaluation']]},
+{id:'4-4',p:87,t:'عملية التحسين التكراري للمواقع',s:[
+ ['دورة التحسين','خطّط، ونفّذ، وراجع، وحسّن. وبعدها ابدأ من الأول.','PDCA cycle'],
+ ['التفكير التصميمي','تعاطف، ثم تعريف المشكلة، ثم أفكار، ثم نموذج أولي، ثم اختبار.','Design thinking'],
+ ['اختبار النسختين','تعرض نسختين على مجموعتين عشوائيتين، وتشوف أنهي أحسن بالأرقام.','A/B testing']]}
+];
+
+/* ===== بنك الأسئلة =====
+   اختيار من متعدد:  السؤال | الإجابة الصح | غلط | غلط | الشرح     (الموقع بيلخبط ترتيب الاختيارات لوحده)
+   صح وغلط:         T | الجملة | الشرح      أو      F | الجملة | الشرح                                  */
+const BANK = {
+'1-1':`قانون مور بيقول إن عدد الترانزستورات على الشريحة بيتضاعف تقريبًا كل كام؟|سنتين|عشر سنين|شهر|ده اتجاه اتلاحظ على مدار عشرات السنين.
+F|قانون مور قانون فيزيا ثابت.|دي ملاحظة لاتجاه، ومع صعوبة التصغير الاتجاه نفسه بيتأثر.
+الكمبيوترات الإلكترونية الأولى زي إنياك كانت شغالة بإيه؟|الصمامات المفرغة|الشرايح الدقيقة|شاشات اللمس|الصمام كان مفتاح بيفتح ويقفل الكهربا، بس كبير وبيسخن.
+أنهي ترتيب صح من الأقدم للأحدث؟|الكمبيوتر الشخصي، الإنترنت التجاري، الموبايل الذكي، السحابة|الموبايل الذكي، الكمبيوتر الشخصي، السحابة، الإنترنت التجاري|السحابة، الإنترنت التجاري، الكمبيوتر الشخصي، الموبايل الذكي|السبعينات والتمانينات، ثم التسعينات، ثم بعد سنة 2000، ثم من 2010.
+يعني إيه حوسبة سحابية؟|استخدام أجهزة في مراكز بيانات عن طريق الإنترنت|تخزين الملفات على قمر صناعي|ذاكرة إضافية جوه الموبايل|السحابة أجهزة حقيقية في مباني كبيرة، وبتستخدمها من بعيد.
+إيه الفرق بين الإنترنت والويب؟|الإنترنت هو الشبكة، والويب هو المواقع اللي شغالة عليها|مفيش فرق|الويب هو الكابلات، والإنترنت هو المواقع|الإنترنت زي الشوارع، والويب زي المحلات اللي عليها.
+شريحة فيها 1000 ترانزستور، والعدد بيتضاعف كل سنتين. هيبقى كام بعد 6 سنين؟|8000|3000|6000|بيتضاعف 3 مرات: 2000، ثم 4000، ثم 8000.
+الحوسبة الطرفية معناها إيه؟|معالجة البيانات قريب من مكانها|إلغاء الإنترنت خالص|تشغيل الكمبيوتر من غير كهربا|ده بيقلل التأخير، ومهم لحاجات زي العربية ذاتية القيادة.
+T|إضافة أكتر من معالج على نفس الشريحة كانت من الحلول لما التصغير بقى أصعب.|ده اسمه تعدد الأنوية، وبيقسم الشغل على كذا معالج.`,
+'1-2':`أنهي ترتيب صح من الأوسع للأضيق؟|ذكاء اصطناعي، تعلم آلي، تعلم عميق|تعلم عميق، تعلم آلي، ذكاء اصطناعي|تعلم آلي، ذكاء اصطناعي، تعلم عميق|الذكاء الاصطناعي هو المظلة الكبيرة، وجواه التعلم الآلي، وجواه التعلم العميق.
+في التعلم الآلي، النظام بيتعلم من إيه؟|أمثلة وبيانات|قاعدة مكتوبة بالإيد لكل حالة|الحظ|كل ما الأمثلة كانت أحسن، النتيجة بتبقى أحسن.
+F|كل نظام ذكاء اصطناعي لازم يكون تعلم عميق.|فيه أنظمة بقواعد مكتوبة، وفيه تعلم آلي من غير شبكات عميقة.
+كلمة «عميق» في التعلم العميق معناها إيه؟|عدد الطبقات كبير|البيانات سرية|الجهاز تحت الأرض|كل طبقة بتاخد نتيجة اللي قبلها وتكمل عليها.
+أنهي مثال على ذكاء اصطناعي توليدي؟|برنامج بيكتب قصة جديدة من وصفك|آلة حاسبة بتجمع رقمين|منبه بيرن الساعة 7|التوليدي بيطلّع محتوى جديد، مش بس بيحسب أو يصنّف.
+برنامج شاف آلاف الرسايل وبقى يعرف المزعج منها. ده اسمه إيه؟|تعلم آلي|قاعدة بيانات|تصميم متجاوب|اتعلم النمط من الأمثلة، محدش كتبله كل القواعد.
+T|الذكاء الاصطناعي التوليدي ممكن يطلّع معلومة غلط بشكل مقنع.|عشان كده لازم تراجع المعلومة من مصدر موثوق.
+فكرة الشبكات العصبية الاصطناعية مستوحاة من إيه؟|اتصال الخلايا العصبية في المخ|شبكة الطرق السريعة|شبكة الصيد|هي مستوحاة من المخ، بس مش نسخة منه.`,
+'1-3':`تطبيق رشّحلك فيديو شبه اللي بتتفرج عليه. ده مثال على إيه؟|نظام ترشيح|جدار حماية|توقيع رقمي|بيتوقع اللي ممكن يعجبك من اللي اتفرجت عليه قبل كده.
+أنهي استخدام للذكاء الاصطناعي في الرعاية الصحية؟|مساعدة الطبيب في قراءة صور الأشعة|طباعة ورق الروشتة|ترتيب كراسي العيادة|النظام بيساعد، والقرار النهائي للطبيب.
+إزاي ممكن يفيد المزارع؟|يحلل صور المحصول ويكتشف المرض بدري|يمنع المطر|يلغي الحاجة للمية|الاكتشاف المبكر بيقلل الخسارة.
+إيه نقطة القوة الحقيقية فيه؟|تحليل بيانات ضخمة بسرعة|عمره ما بيغلط|بيحس زي البشر بالظبط|سريع في البيانات الكبيرة، بس بيغلط ومش بيحس.
+F|لو دقة النظام عالية، مش محتاجين إنسان يراجع القرارات المهمة.|حتى الدقة العالية فيها أخطاء، وفي الطب أو القضاء الخطأ تمنه كبير.
+المساعد الصوتي محتاج يعمل إيه الأول عشان ينفذ طلبك؟|يحوّل كلامك لنص ويفهم معناه|يصوّر وشك|يقفل الإنترنت|التعرف على الكلام الأول، وبعده فهم المقصود.
+كاميرا في مصنع بتفحص كل منتج. الهدف إيه؟|كشف العيوب بسرعة|زيادة عدد العيوب|تغيير لون المصنع|ده اسمه فحص الجودة بالرؤية الحاسوبية.
+T|نتيجة النظام بتتأثر بجودة البيانات اللي اتدرب عليها.|بيانات ناقصة أو غلط معناها نتيجة ناقصة أو غلط.`,
+'1-4':`إيه أشهر سبب للتحيز في نظام ذكاء اصطناعي؟|بيانات تدريب مش بتمثل كل الناس|الشاشة صغيرة|الإنترنت بطيء|النظام بيتعلم من البيانات، فلو منحازة هيطلع منحاز.
+نظام توظيف اتدرب على شركة كانت بتعيّن رجالة بس. إيه الخطر؟|يظلم المتقدمات من البنات|يشتغل أبطأ|يمسح السير الذاتية|هيتعلم النمط القديم ويكرره كأنه الصح.
+الهدف من الذكاء الاصطناعي القابل للتفسير إيه؟|نفهم النظام وصل للقرار إزاي|نخلي الشاشة أوضح|نخبي طريقة الشغل|لو رفض طلب قرض مثلًا، من حق الشخص يعرف السبب.
+T|جمع صور وجوه الناس من غير علمهم مشكلة خصوصية.|من حق الشخص يعرف ويوافق على استخدام بياناته.
+يعني إيه «مساءلة»؟|فيه جهة محددة مسؤولة عن نتايج النظام|النظام بيسأل المستخدم أسئلة|النظام سري|لو حصل ضرر، لازم نعرف مين يصلحه ويتحمله.
+يعني إيه «شفافية»؟|الناس تعرف إن فيه نظام بيقرر وبيشتغل إزاي|شاشة من غير إطار|كل كلمات السر معلنة|الشفافية عن طريقة الشغل، مش عن أسرار المستخدمين.
+F|لو شلنا اسم الشخص من البيانات، يبقى مستحيل حد يعرفه.|ممكن نوصله من تفاصيل تانية زي العنوان وتاريخ الميلاد مع بعض.
+أنهي خطوة بتقلل التحيز؟|نجمع بيانات بتمثل كل الفئات ونختبر على كل فئة|نقلل عدد المستخدمين|نخفي النتايج|لازم نقيس أداء النظام على كل مجموعة لوحدها.`,
+'2-1':`ليه المواقع الآمنة بتستخدم نوعين تشفير مع بعض؟|المفتاح العام للاتفاق بأمان، والمتماثل لسرعة نقل البيانات|عشان شكل الموقع|عشان تلغي كلمة السر|بنتفق على المفتاح بأمان الأول، وبعدها نكمل بالأسرع.
+في التشفير المتماثل، بنستخدم كام مفتاح؟|مفتاح واحد للتشفير وفك التشفير|مفتاحين مختلفين|من غير مفاتيح|عشان كده لازم الطرفين يتفقوا عليه في السر.
+عايز تبعتلي رسالة محدش يفتحها غيري. تشفّرها بإيه؟|المفتاح العام بتاعي|المفتاح الخاص بتاعك|المفتاح العام بتاعك|اللي بيتقفل بمفتاحي العام، بيتفتح بمفتاحي الخاص بس.
+أنهي واحدة تحقق بخطوتين فعلًا؟|كلمة سر، وبعدها كود على موبايلك|كلمتين سر ورا بعض|كلمة سر طويلة|لازم الدليلين يكونوا من نوعين: حاجة تعرفها، وحاجة معاك.
+T|التوقيع الرقمي بيكشف لو الرسالة اتغيرت في الطريق.|أي تغيير بسيط في الرسالة بيخلي التوقيع ما يطابقش.
+الشهادة الرقمية بتثبت إيه؟|إن المفتاح العام فعلًا بتاع الموقع ده|إن الموقع سريع|إن الموقع مجاني|جهة موثوقة بتراجع وبتصدر الشهادة.
+F|علامة القفل جنب العنوان معناها إن صاحب الموقع أمين.|معناها إن الاتصال مشفر بس. الموقع النصاب ممكن يكون عنده قفل برضه.
+F|ينفع تنشر مفتاحك الخاص للناس.|الخاص يفضل سر. اللي بيتنشر هو المفتاح العام.`,
+'2-2':`خادم الموقع اللي الناس بتزوره من بره، الأفضل نحطه فين؟|في المنطقة المعزولة|جنب بيانات الموظفين|على لابتوب المدير|لو اتخترق، المهاجم يفضل بعيد عن الشبكة الداخلية.
+جدار الحماية بيعمل إيه؟|يسمح بالاتصالات أو يمنعها حسب قواعد|يبرّد الجهاز|يزود سرعة المعالج|القواعد بتحدد مين يدخل ومين يخرج ومن أنهي باب.
+قاعد في كافيه وعايز توصل لشبكة الشركة بأمان. تستخدم إيه؟|VPN|DMZ|HTML|بيعمل نفق مشفر بينك وبين شبكة الشركة.
+يعني إيه «الدفاع في العمق»؟|كذا طبقة حماية ورا بعض|جدار حماية واحد قوي|دفن الكابلات تحت الأرض|لو طبقة وقعت، التانية لسه بتحمي.
+مبدأ «انعدام الثقة» معناه إيه؟|نتحقق من كل طلب حتى لو من جوه الشبكة|نرفض كل الناس دايمًا|نثق في كل اللي جوه الشبكة|المكان لوحده مش دليل على الأمان.
+F|جدار الحماية لوحده كفاية لحماية أي شبكة.|مش بيمنع مثلًا موظف اتخدع برسالة وكتب كلمة السر بنفسه.
+T|الشبكة الخاصة الافتراضية بتشفّر البيانات بين جهازك والطرف التاني من النفق.|عشان كده اللي على نفس شبكة الكافيه مش بيعرف يقراها.
+أنهي تشبيه أقرب للمنطقة المعزولة؟|استقبال الشركة: الزوار يدخلوه من غير ما يوصلوا للمكاتب|خزنة المدير|سطح المبنى|مكان وسط بين الشارع والمكاتب الداخلية.`,
+'2-3':`اكتشفت جهاز متصاب على الشبكة. إيه الخطوة اللي بعد الاكتشاف؟|تفصله عن الشبكة|تكتب الدروس المستفادة|تستنى لبكرة|ده الاحتواء، عشان المشكلة ما تنتشرش.
+أنهي ترتيب صح للاستجابة؟|استعداد، اكتشاف، احتواء، إزالة، استرجاع، دروس مستفادة|اكتشاف، استرجاع، استعداد، احتواء، إزالة، دروس مستفادة|احتواء، استعداد، دروس مستفادة، اكتشاف، إزالة، استرجاع|بنستعد قبل الحادث، ونتعلم بعده.
+خطر تأثيره 4 واحتماله 3. درجته كام؟|12|7|1|درجة الخطر = التأثير × الاحتمال.
+الخطر الأول تأثيره 5 واحتماله 1، والتاني تأثيره 3 واحتماله 4. نبدأ بأنهي؟|التاني|الأول|الاتنين زي بعض|الأول درجته 5، والتاني درجته 12.
+الموقع وقع ومحدش عارف يدخله. ده نوع إيه من الحوادث؟|توقف خدمة|تسريب بيانات|تلاعب في البيانات|البيانات ممكن تكون سليمة، بس الخدمة مش متاحة.
+حد غيّر درجات الطلبة من غير إذن. ده إيه؟|تلاعب في البيانات|توقف خدمة|نسخة احتياطية|البيانات موجودة بس بقت غلط.
+T|خطوة الاستعداد بتتعمل قبل ما يحصل أي حادث.|زي النسخ الاحتياطي، وتحديد مين يتصرف وإزاي.
+F|بعد ما النظام يرجع يشتغل، مفيش داعي نراجع اللي حصل.|الدروس المستفادة بتمنع نفس الحادث يتكرر.`,
+'3-1':`عملت لايك، ورجعت بكرة لقيته لسه موجود. اتحفظ فين؟|في قاعدة البيانات|في لون الزرار|في الشاشة|الواجهة بعتته للخلفية، والخلفية خزنته.
+الواجهة الأمامية هي إيه؟|الجزء اللي بتشوفه وتتعامل معاه|مكان تخزين البيانات|كابل الإنترنت|الأزرار والصور والنصوص اللي قدامك.
+مين بيتأكد إن كلمة السر صح؟|الخلفية، بعد ما تراجع قاعدة البيانات|الواجهة الأمامية لوحدها|لوحة المفاتيح|التحقق لازم يحصل في مكان المستخدم ما يقدرش يغيّره.
+F|لازم تثبّت تطبيق الويب على جهازك قبل ما تستخدمه.|بيشتغل من المتصفح على طول.
+في مثال المطعم، المطبخ يمثّل إيه؟|الواجهة الخلفية|الواجهة الأمامية|قاعدة البيانات|الصالة هي الواجهة، والمخزن هو قاعدة البيانات.
+بتدوّر على منتج في متجر. الطلب بيمشي إزاي؟|الواجهة، ثم الخلفية، ثم قاعدة البيانات، والنتيجة ترجعلك|قاعدة البيانات، ثم الشاشة، ثم الخلفية|الواجهة بس، من غير أي حد تاني|كل طبقة بتكلم اللي بعدها، والرد بيرجع بنفس الطريق.
+أنهي واحد تطبيق ويب؟|متجر بتسجّل فيه وتشتري منه|صورة مطبوعة|كشكول|فيه تفاعل، وبيانات بتتحفظ، وبيشتغل من المتصفح.
+T|تقسيم التطبيق لطبقات بيسهّل تعديل جزء من غير تغيير الباقي.|تقدر تغيّر شكل الصفحة من غير ما تلمس قاعدة البيانات.`,
+'3-2':`فتحت لينك وطلعلك 404. ده معناه إيه؟|الصفحة مش موجودة|النت مقطوع|كلمة السر غلط|الخادم شغال ورد عليك، بس الصفحة مش عنده.
+طلعلك 500. المشكلة فين؟|في الخادم|في الماوس|في لون الصفحة|حصل خطأ عند الخادم وهو بيجهز الرد.
+كود 200 معناه إيه؟|الطلب نجح|الصفحة اتنقلت|ممنوع الدخول|ده الرد الطبيعي لما كل حاجة تمام.
+بتسجّل حساب جديد وبتبعت بياناتك. الطلب المناسب إيه؟|POST|GET|CSS|ده الطلب المستخدم لإرسال بيانات للخادم.
+بتفتح صفحة مقال عشان تقراه. الطلب إيه؟|GET|POST|JSON|إنت بتجيب بيانات، مش بتبعت.
+إيه الفرق بين HTTP و HTTPS؟|HTTPS بيشفّر البيانات|HTTPS أبطأ دايمًا|HTTP للموبايل بس|حرف S اختصار كلمة معناها «آمن».
+JSON هو إيه؟|شكل نصي منظم لتبادل البيانات|لغة لتلوين الصفحات|نوع من الفيروسات|سهل يتقري للبشر وللبرامج.
+تطبيق الطقس بيجيب الحرارة من خدمة تانية عن طريق إيه؟|API|DMZ|Wireframe|طريقة متفق عليها إن برنامج يطلب من برنامج.
+F|في الطلب العادي، الخادم هو اللي بيبدأ الكلام.|المتصفح بيطلب الأول، والخادم بيرد.`,
+'3-3':`عايز تغيّر لون الزرار بس. هتعدّل في إيه؟|CSS|HTML|قاعدة البيانات|ده المسؤول عن الشكل: ألوان ومقاسات ومسافات.
+عايز تضيف عنوان وفقرة جديدة. هتكتبهم في إيه؟|HTML|CSS|API|ده المسؤول عن هيكل الصفحة ومحتواها.
+عايز رسالة تظهر لما المستخدم يدوس الزرار. تحتاج إيه؟|JavaScript|DMZ|JSON|ده المسؤول عن التفاعل والحركة.
+يعني إيه تصميم متجاوب؟|الصفحة تظبط نفسها على حجم الشاشة|الموقع يرد على رسايلك|الموقع يفتح أسرع|نفس الصفحة، بترتيب مناسب للموبايل واللابتوب.
+F|التصميم المتجاوب معناه نعمل موقع منفصل لكل جهاز.|موقع واحد بيتكيف مع كل الشاشات.
+إيه فايدة الهيكل الدلالي؟|يساعد قارئ الشاشة ومحركات البحث تفهم الصفحة|يغيّر لون الخلفية|يمنع الفيروسات|كل وسم بيقول وظيفة الجزء اللي جواه.
+أنهي وسم أنسب لقايمة التنقل الرئيسية؟|nav|div|img|وسم nav معناه «تنقّل»، أما div فوسم عام من غير معنى.
+React بيُستخدم في إيه؟|بناء واجهات المستخدم|تخزين البيانات|حماية الشبكة|بيخليك تبني الواجهة من أجزاء صغيرة تتكرر.`,
+'4-1':`عايز تنشر جدول بيتغير كل يوم. الأنسب إيه؟|موقع ويب|كتاب مطبوع|مجلة شهرية|الموقع بتعدّله في ثواني، والمطبوع لازم يتطبع من جديد.
+خبر عاجل لازم يوصل بسرعة لناس على الموبايل. الأنسب إيه؟|شبكات التواصل|كتاب|مجلة شهرية|سرعة الانتشار أهم ميزة هنا.
+إيه اللي بيميز الراديو؟|تسمعه وإنت سايق أو بتشتغل|فيه صور متحركة|تقدر تدوّر جواه|محتاج الودن بس، من غير عين.
+إيه معنى إن المواقع «تفاعلية»؟|المستخدم يقدر يبحث ويختار ويعلّق|المحتوى ثابت دايمًا|بتشتغل من غير كهربا|المستخدم مش بيتفرج بس، ده بيشارك.
+أنهي واحد من حدود المواقع؟|محتاجة اتصال بالإنترنت|ما ينفعش تتعدّل|ما فيهاش صور|وكمان لازم الناس تعرف توصلها.
+قبل ما تختار الوسيلة، أول حاجة تحددها إيه؟|الجمهور والهدف|لون الشعار|نوع الكاميرا|الوسيلة بتخدم الرسالة والجمهور، مش العكس.
+T|ينفع نفس الحملة تستخدم أكتر من وسيلة.|كل وسيلة بتوصل لجمهور مختلف وبتكمل التانية.
+F|أي معلومة انتشرت على شبكات التواصل تبقى صحيحة.|الانتشار مش دليل. ارجع للمصدر الأصلي.`,
+'4-2':`حطيت عنوان الصورة قريب منها عشان يبان إنه تبعها. ده أنهي مبدأ؟|التقارب|التباين|التكرار|الحاجات اللي ليها علاقة ببعض بنقربها من بعض.
+زرار «اشترك» لونه مختلف تمامًا عن الخلفية. ده أنهي مبدأ؟|التباين|المحاذاة|التقارب|الاختلاف الواضح بيشد العين للمهم.
+كل العناوين في الموقع بنفس الخط واللون. ده أنهي مبدأ؟|التكرار|التقارب|التباين|بيدي إحساس إن الصفحات تبع بعض.
+كل النصوص بتبدأ من نفس الخط الوهمي. ده أنهي مبدأ؟|المحاذاة|التباين|التكرار|المحاذاة بتخلي الصفحة مرتبة وسهلة القراءة.
+شخصية المستخدم هي إيه؟|مستخدم متخيل بيمثل فئة من الجمهور|مدير الموقع|حساب وهمي على فيسبوك|بنبنيها من معلومات حقيقية عن المستخدمين.
+المخطط الهيكلي بيوضح إيه؟|أماكن العناصر في الصفحة|الألوان النهائية|سرعة الخادم|زي رسم الشقة قبل الدهان.
+F|المخطط الهيكلي لازم يكون بالألوان والصور النهائية.|بنعمله بسيط عشان نعدّل بسرعة.
+T|في التصميم المتمركز حول المستخدم بنجرّب مع مستخدمين حقيقيين.|رأي المصمم لوحده مش كفاية.`,
+'4-3':`من كل 100 زائر، 5 اشتروا. معدل التحويل كام؟|5%|95%|20%|اللي عملوا المطلوب ÷ كل الزوار.
+موقع زاره 200 شخص، وسجّل منهم 10. معدل التحويل كام؟|5%|10%|20%|10 من 200 يعني 5 من كل 100.
+معدل الارتداد بيساعدنا نلاحظ إيه؟|ضعف التفاعل مع الصفحة|زوار اشتروا أكتر من مرة|سرعة تحميل الصور|حسابه بيختلف من أداة للتانية، ومش بيقولك السبب لوحده.
+قعدت مع 5 مستخدمين وسألتهم إيه اللي ضايقهم. ده تقييم إيه؟|نوعي|كمي|إرشادي|بتجمع آراء وأسباب، مش أرقام.
+عدد مشاهدات الصفحة في الشهر. ده تقييم إيه؟|كمي|نوعي|إرشادي|رقم بتقيسه وتقارنه.
+مين بيعمل التقييم الإرشادي؟|خبير بيراجع على مبادئ معروفة|أي زائر بالصدفة|برنامج الحماية|بيكشف مشاكل كتير بسرعة قبل التجربة مع المستخدمين.
+F|مشاهدات كتير معناها دايمًا إن الناس راضية.|ممكن يكونوا بيلفّوا عشان مش لاقيين اللي عايزينه.
+T|الأفضل نجمع بين التقييم النوعي والكمي.|الأرقام بتقول فين المشكلة، وكلام الناس بيقول ليه.`,
+'4-4':`لما نقارن نسختين من صفحة، ليه بنغيّر حاجة واحدة بس؟|عشان نعرف إن التغيير ده هو السبب|عشان أرخص|عشان الموقع أسرع|لو غيّرنا حاجتين، مش هنعرف أنهي واحدة عملت الفرق.
+أنهي ترتيب صح لدورة التحسين؟|خطّط، نفّذ، راجع، حسّن|نفّذ، خطّط، حسّن، راجع|راجع، حسّن، نفّذ، خطّط|وبعد التحسين بنبدأ دورة جديدة.
+قست النتيجة وقارنتها بالهدف. إنت في أنهي خطوة؟|المراجعة|التخطيط|التنفيذ|هنا بتعرف الخطة نجحت ولا لأ.
+أول خطوة في التفكير التصميمي إيه؟|التعاطف مع المستخدم|رسم الشعار|البرمجة|نفهم الناس ومشكلتهم قبل ما نفكر في حل.
+النموذج الأولي هو إيه؟|نسخة بسيطة وسريعة نجرّب بيها الفكرة|المنتج النهائي|تقرير مكتوب|الهدف نتعلم بدري وبتكلفة قليلة.
+النسخة الأولى حوّلت 4% والتانية 6%، بعدد زوار كبير ومتساوي. نختار أنهي؟|التانية|الأولى|ولا واحدة|معدل التحويل أعلى، والعدد الكبير بيقلل دور الصدفة.
+F|دورة التحسين بتخلص بعد لفة واحدة.|هي دورة، كل لفة بتبني على اللي قبلها.
+T|في التفكير التصميمي ممكن نرجع لخطوة سابقة.|الاختبار ممكن يكشف إن المشكلة نفسها محتاجة تعريف جديد.`
+};
+
+const Q=Object.fromEntries(L.map(l=>[l.id,BANK[l.id].split('\n').map(r=>{const p=r.trim().split('|');return p[0]==='T'||p[0]==='F'?{l:l.id,q:'صح ولا غلط: '+p[1],o:['صح','غلط'],a:p[0]==='T'?0:1,e:p[2]}:{l:l.id,q:p[0],o:p.slice(1,4),a:0,e:p[4]}})]));
+
+const $=i=>document.getElementById(i), KEY='barmaga-done';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let done=ls.get(KEY,[]);
+/* فيديو متخزن جنب الموقع نفسه، لحد ما ينزل على يوتيوب: العنوان، الصورة، أجزاء الملف */
+const LOCAL={'1-1':['تاريخ الكمبيوتر وقانون مور','v11.jpg',['v11-1.bin','v11-2.bin']]};
+const vids=id=>(VIDEOS[id]||[]).map(([t,u])=>[t,(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1]]).filter(v=>v[1]);
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+/* الكلام الإنجليزي بيتعزل عن العربي عشان ترتيب السطر ما يتلخبطش */
+const fmt=t=>t.replace(/[A-Za-z][\w+./'-]*(?:,? [A-Za-z][\w+./'-]*)*/g,m=>`<bdi lang="en">${m}</bdi>`);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* نص الزائر: بيتحوّل لكلام عادي، مش HTML */
+const tx=s=>String(s).split(/([A-Za-z][\w+.\/'-]*(?:,? [A-Za-z][\w+.\/'-]*)*)/).map((p,i)=>i%2?`<bdi lang="en">${esc(p)}</bdi>`:esc(p)).join('');
+const I={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',book:'<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',exam:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h5"/>',ask:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500c.5-3 5.500-2.500 5 .5-.3 1.500-2.500 1.500-2.500 3.500M12 17v.1"/>',save:'<path d="M6 3h12v18l-6-5-6 5z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/>',man:'<path d="M3 4h18v12H3zM8 20l4-4 4 4M7 8h6M7 11h9"/>',plus:'<path d="M12 4v16M4 12h16"/>',up:'<path d="M12 4l7 8h-4v8H9v-8H5z"/>',talk:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',del:'<path d="M5 7h14M9 7V4h6v3M7 7l1 14h8l1-14"/>',tip:'<path d="M9 18h6M10 21h4M8 14c-5-5-1-11 4-11s9 6 4 11l-1 2H9z"/>',win:'<path d="M7 4h10v5c0 7-10 7-10 0zM7 6H4c0 4 1 5 3 5M17 6h3c0 4-1 5-3 5M12 14v4M8 20h8"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const TK='<svg class="tk" viewBox="0 0 34 30" aria-hidden="true"><path d="M3 17c4 3 6 6 8 10C16 15 22 8 31 3"/></svg>',XX='<svg class="tk" viewBox="0 0 34 30" aria-hidden="true"><path d="M6 4c7 7 14 14 21 22M27 3C20 11 13 18 5 27"/></svg>';
+/* سؤال كل يوم، واحد لكل الناس */
+const ALL=Object.values(Q).flat(),day=new Date(),dk=day.getFullYear()*372+day.getMonth()*31+day.getDate(),DQ=ALL[dk*37%ALL.length];
+/* ===== الجوانب ===== */
+const NAV=[['home','الرئيسية','home'],['lessons','الدروس','book'],['exam','الامتحان','exam'],['about','مين بيشرح؟','man']];
+function navs(h){
+  const c=x=>x===h||(x==='lessons'&&h.startsWith('lesson'))?' aria-current="page"':'';
+  $('side').innerHTML=NAV.map(n=>`<a href="#${n[0]}" ${c(n[0])}>${ic(n[2])}${n[1]}</a>`).join('');
+  $('tabs').innerHTML=NAV.map(n=>`<a href="#${n[0]}"${c(n[0])}>${ic(n[2])}${n[1]}</a>`).join('');
+}
+const row=l=>{const d=done.includes(l.id);return `<li><span class="mg no">${l.id[2]}</span><a href="#lesson-${l.id}"${LV===l?' aria-current="page"':''}><span>${l.t}${d?TK:''}</span><i></i><small>ص ${l.p}</small></a></li>`};
+const next=()=>L.find(l=>!done.includes(l.id));
+function rail(){
+  const nx=next(),c=LV&&CH[LV.id[0]-1];
+  $('rail').innerHTML=(c?`<section><h2>الفصل ${c[0]}: ${c[1]}</h2><ul class="ls">${L.filter(l=>l.id[0]===c[0]).map(row).join('')}</ul></section>`:
+  `<section><h2>وصلت لفين؟</h2><div class="bx" aria-hidden="true">${L.map(l=>`<i class="${done.includes(l.id)?'d':''}"></i>`).join('')}</div><p>خلصت ${done.length} من ${L.length} درس</p>${nx?`<a class="lnk" href="#lesson-${nx.id}">الدرس الجاي: ${nx.t}</a>`:'<p class="red">خلصت الكتاب كله، برافو عليك!</p>'}</section>`)+
+  `  <a class="who" href="#about"><img src="mina.jpg" alt="" width="858" height="858"><span><b>بشمهندس مينا سعد</b><small>بيشرح الكتاب مجانًا</small></span></a>
+  <p class="fn">شرح مستقل، ومش موقع رسمي لوزارة التربية والتعليم. <a href="https://www.facebook.com/profile.php?id=61597944703825" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></p>`;
+}
+const go=()=>{const n=next();$('go').textContent=!done.length?'ابدأ الدرس الأول':n?'كمّل من مكانك':'راجع من الأول';$('go').href='#lesson-'+(n||L[0]).id};
+const ART={1:'<path d="M8 104V20l32-2v86M42 104V14l34 1v89M78 104V18l32 2v84M4 105c40-3 78 2 112-1"/><path d="M15 32h16M15 42h16M50 28h18M50 38h18M86 32h16M86 42h16"/><circle cx="59" cy="60" r="10"/><path d="M59 60l5-6M128 104V72h16v31M132 97h8"/>',
+2:'<path d="M20 52h58c2 18 1 36 0 54-20 2-38 1-58 0-2-18-1-36 0-54M30 51c-2-46 40-46 38 0"/><circle cx="49" cy="74" r="6"/><path d="M49 80v13"/><circle cx="106" cy="82" r="13"/><path d="M118 77l28-14M136 68l5 10M144 64l4 8"/>',
+3:'<path d="M8 16c44-3 88-2 132 0 2 28 1 56 0 84-44 2-88 1-132 0-2-28-1-56 0-84M8 36c44-2 88-1 132 0"/><circle cx="20" cy="26" r="2"/><circle cx="32" cy="26" r="2"/><path d="M50 26h78M42 56L26 70l16 14M70 56l16 14-16 14M61 52l-9 36"/><path d="M106 66l4 30 8-9 11 1z"/>',
+4:'<path d="M8 12c30-2 60-1 92 0 1 32 1 62 0 94-32 1-62 1-92 0-1-32-1-62 0-94M18 24h72M18 34h40M18 46h32v26H18zM18 46l32 26M50 46L18 72M60 50h30M60 60h30M60 70h20M18 86h72"/><path d="M142 20l-34 62-4 17 14-10 34-62zM108 82l10 7"/>'};
+const list=()=>$('map').innerHTML=CH.map(c=>`<section id="ch-${c[0]}"><svg class="doo" viewBox="0 0 156 112" aria-hidden="true">${ART[c[0]]}</svg><h2>الفصل ${c[0]}: ${c[1]}</h2><ul class="ls gap">${L.filter(l=>l.id[0]===c[0]).map(row).join('')}</ul></section>`).join('');
+
+/* ===== الأسئلة: سؤال واحد في المرة. late: التصحيح في الآخر (الامتحان)، one: سؤال لوحده ===== */
+function quiz(box,qs,o){
+  let i=0,ans=[];
+  const show=()=>{
+    const q=qs[i],op=q.o.map((t,k)=>[t,k]),last=i===qs.length-1;
+    box.innerHTML=`<div class="qz">${o.one?'':`<p class="red">سؤال ${i+1} من ${qs.length}</p>`}<h2 tabindex="-1">${fmt(q.q)}</h2><div class="op"${o.one?' style="margin-top:0"':''}>${(op.length>2?mix(op):op).map(([t,k],x)=>`<button type="button" data-k="${k}"><s aria-hidden="true">${op.length>2?'أبج'[x]:'✓✗'[x]}</s><span>${fmt(t)}</span></button>`).join('')}</div><div class="ft" role="status"${o.one?' style="min-height:0"':''}></div></div>`;
+    const nb=`<button type="button" class="btn" data-n>${last?'شوف النتيجة':'السؤال اللي بعده'}</button>`;
+    box.onclick=e=>{const b=e.target.closest('[data-k]');
+      if(b&&!b.disabled){ans[i]=+b.dataset.k;const bs=[...box.querySelectorAll('[data-k]')],f=box.querySelector('.ft');
+        if(o.late){bs.forEach(x=>x.setAttribute('aria-pressed',x===b));if(!f.innerHTML)f.innerHTML=nb}
+        else{bs.forEach(x=>{const k=+x.dataset.k;x.disabled=true;if(k===q.a){x.className='ok';if(x===b)x.insertAdjacentHTML('beforeend',TK)}else if(x===b){x.className='bad';x.insertAdjacentHTML('beforeend',XX)}});
+          if(o.one){f.innerHTML=`<p>${ans[i]===q.a?'صح.':'غلط.'} ${fmt(q.e)}</p><a class="lnk" href="#lesson-${q.l}">افتح الدرس</a>`}else{f.innerHTML=`<p>${ans[i]===q.a?'صح.':'غلط.'} ${fmt(q.e)}</p>${nb}`;f.querySelector('[data-n]').focus({preventScroll:true})}}
+        if(!o.one)f.scrollIntoView({block:'nearest'})}
+      else if(e.target.closest('[data-n]')){if(last)end();else{i++;show();box.querySelector('h2').focus({preventScroll:true});if(box.getBoundingClientRect().top<90)box.scrollIntoView()}}}};
+  const end=()=>{const bad=qs.filter((q,k)=>ans[k]!==q.a),ok=qs.length-bad.length;o.onEnd&&o.onEnd();
+    box.innerHTML=`<div class="end"><p class="sco" role="status"><strong>${ok} من ${qs.length}</strong><span>${!bad.length?'ممتاز، كله صح!':ok>=qs.length*.7?'كويس جدًا. راجع اللي غلطت فيه.':'راجع الملخص وجرّب تاني.'}</span></p><div class="a">${o.next||''}<button type="button" class="${o.next?'lnk':'btn'}" data-r>حاول تاني</button></div>${bad.length?`<div class="rev gap"><h2>اللي غلطت فيه</h2><ul>${bad.map(q=>`<li><b>${fmt(q.q)}</b><span class="red">الإجابة: ${fmt(q.o[q.a])}. ${fmt(q.e)}</span>${o.late?` <a class="soft" href="#lesson-${q.l}">افتح الدرس</a>`:''}</li>`).join('')}</ul></div>`:''}</div>`;
+    box.onclick=e=>{if(e.target.closest('[data-r]'))o.again?o.again():(i=0,ans=[],show())};if(box.getBoundingClientRect().top<90)box.scrollIntoView()};
+  show();
+}
+let LV=null;
+const PLAY='<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#FFD23F"/><path d="M38 28l34 20-34 20z" fill="#17255A"/></svg>';
+/* ===== الملخصات المرسومة =====
+   كل درس ليه قايمة رسومات في VS. ملخص بكلامنا من شرح الكتاب، بنفس ترتيبه ومصطلحاته. */
+const IC={room:'<path d="M3 20V5l5-1v16M9 20V3l6 1v16M16 20V4l5 1v15M2 20h20M4.500 9h2M11 8h2M17.500 9h2"/><circle cx="12" cy="13" r="1.500"/>',pc:'<path d="M3 5h18v11H3zM9 20h6M12 16v4"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 5-6 13 0 18M12 3c6 5 6 13 0 18"/>',phone:'<path d="M7 2h10v20H7zM11 19h2"/>',cloud:'<path d="M7 19c-6 0-6-8 0-8 0-7 10-7 11-1 5 0 5 9-1 9z"/>',chat:'<path d="M3 4h13v9H9l-4 4v-4H3zM18 9h3v8h-2v3l-3-3h-5"/>',cart:'<path d="M2 4h3l3 11h10l3-8H6"/><circle cx="9" cy="19" r="1.500"/><circle cx="17" cy="19" r="1.500"/>',home:'<path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/>',cap:'<path d="M1 9l11-5 11 5-11 5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/>',card:'<path d="M2 5h20v14H2zM2 10h20M6 15h4"/>',car:'<path d="M2 16v-4l3-1 3-5h8l3 5 3 1v4zM6 11h12"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',vr:'<path d="M3 8h18v9h-6l-2-3h-2l-2 3H3zM3 11H1M21 11h2"/>',atom:'<circle cx="12" cy="12" r="1.500"/><path d="M12 4c5 0 5 16 0 16S7 4 12 4M5 8c2.500-4 16.500 4 14 8S2.500 12 5 8M19 8c-2.500-4-16.500 4-14 8S21.500 12 19 8"/>',brain:'<path d="M12 5c-2-4-7-1-6 2-4 1-4 6-1 7-1 5 5 7 7 4zM12 5c2-4 7-1 6 2 4 1 4 6 1 7 1 5-5 7-7 4M12 5v13M8 10h1M15 13h1"/>',bot:'<path d="M5 8h14v11H5zM12 8V4M9 15h6M2 12v3M22 12v3"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="12" r=".8"/><circle cx="15" cy="12" r=".8"/>',mic:'<path d="M9 3h6v10H9zM5 11c0 9 14 9 14 0M12 18v4"/>',lang:'<path d="M2 5h10M7 3v2M4 14c4-2 5-5 6-9M5 9c1 2 3 4 5 5M12 21l5-12 5 12M14 17h6"/>',face:'<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M9 9v1M15 9v1M8 14c2 3 6 3 8 0"/>',star:'<path d="M12 3l3 6 6 1-4.500 4 1 6.500L12 17l-5.500 3.500 1-6.500L3 10l6-1z"/>',med:'<path d="M3 7h18v13H3zM8 7V4h8v3M12 10v7M8.500 13.500h7"/>',wheat:'<path d="M12 22V7M12 11c-5 0-5-4-5-4 4 0 5 4 5 4zM12 11c5 0 5-4 5-4-4 0-5 4-5 4zM12 16c-5 0-5-4-5-4 4 0 5 4 5 4zM12 16c5 0 5-4 5-4-4 0-5 4-5 4zM12 7c-2-2 0-5 0-5s2 3 0 5z"/>',fab:'<path d="M2 21V10l6 4v-4l6 4V3h5l1 18zM6 18h2M12 18h2"/>',truck:'<path d="M1 6h13v11H1zM14 10h5l4 4v3h-9"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',eye:'<path d="M1 12c6-9 16-9 22 0-6 9-16 9-22 0z"/><circle cx="12" cy="12" r="3"/>',scale:'<path d="M12 3v18M7 21h10M4 6h16M4 6l-3 8h6zM20 6l-3 8h6z"/>',lock:'<path d="M5 10h14v11H5zM8 10V7c0-5 8-5 8 0v3M12 14v3"/>',key:'<circle cx="7" cy="14" r="5"/><path d="M11 11l10-8M17 6l3 4M14 9l2 2"/>',shield:'<path d="M12 2l9 3c0 9-3 14-9 17C6 19 3 14 3 5zM8 12l3 3 5-6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-7 15-7 16 0"/>',users:'<circle cx="9" cy="8" r="3.500"/><path d="M2 20c1-7 13-7 14 0M15 5c5-1 5 6 1 6M18 14c3 1 4 3 4 6"/>',server:'<path d="M3 3h18v7H3zM3 14h18v7H3zM7 6.500h.1M7 17.500h.1M12 6.500h6M12 17.500h6"/>',db:'<path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/>',web:'<path d="M2 4h20v16H2zM2 9h20M5 6.500h.1M8 6.500h.1"/>',code:'<path d="M8 7l-6 5 6 5M16 7l6 5-6 5M14 4l-4 16"/>',tv:'<path d="M2 7h20v13H2zM8 2l4 5 4-5M18 11v1M18 15v1"/>',radio:'<path d="M2 9h20v12H2zM5 9l12-6M14 13h5M14 17h5"/><circle cx="8" cy="15" r="3"/>',news:'<path d="M3 4h15v16H5c-2 0-2-2-2-2zM18 8h3v10c0 2-3 2-3 0M6 8h9M6 12h4M6 16h9M12 12h3"/>',mail:'<path d="M2 5h20v14H2zM2 6l10 8 10-8"/>',chart:'<path d="M3 3v18h18M7 17v-5M12 17V7M17 17v-8"/>',search:'<circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/>',ok:'<circle cx="12" cy="12" r="10"/><path d="M7 12l4 4 6-8"/>',no:'<circle cx="12" cy="12" r="10"/><path d="M8 8l8 8M16 8l-8 8"/>',warn:'<path d="M12 3l10 18H2zM12 10v5M12 18v.1"/>',bulb:'<path d="M9 18h6M10 21h4M8 14c-5-5-1-11 4-11s9 6 4 11l-1 2H9z"/>',pen:'<path d="M3 21l2-7L17 2l5 5L10 19zM14 5l5 5"/>',hand:'<path d="M7 12V5c0-2 3-2 3 0v6M10 10V3c0-2 3-2 3 0v7M13 10V5c0-2 3-2 3 0v7c1-3 4-3 4-1-1 6-3 11-9 11-4 0-6-4-9-8 0-2 2-2 4 0"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>',bld:'<path d="M4 21V3h11v18M15 9h5v12M2 21h20M7 7h1M11 7h1M7 11h1M11 11h1M7 15h1M11 15h1"/>',fin:'<path d="M6 20c-2-5-2-9 0-12 3-5 11-4 13 1 1 3 1 6 0 9M9 21c-2-5-2-10 1-12 4-2 6 1 6 5v6M12.500 12v9"/>',bug:'<path d="M8 9c0-5 8-5 8 0v7c0 6-8 6-8 0zM8 12H3M21 12h-5M8 17l-4 3M16 17l4 3M8 8L5 5M16 8l3-3M12 9v11"/>',loop:'<path d="M20 11C19 3 8 1 4 9M4 3v6h6M4 13c1 8 12 10 16 2M20 21v-6h-6"/>',img:'<path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4"/><circle cx="16" cy="9" r="1.500"/>',note:'<path d="M9 18V4l11-2v14"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',doc:'<path d="M5 2h10l5 5v15H5zM14 2v6h6M8 13h8M8 17h6"/>',gear:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',spam:'<path d="M2 5h20v14H2zM2 6l10 8 10-8M15 15l6 6M21 15l-6 6"/>',play:'<path d="M2 4h20v16H2zM10 8l6 4-6 4z"/>',xray:'<path d="M4 2h16v20H4zM12 5v14M8 8c2-1 6-1 8 0M7 12c3-1 7-1 10 0M8 16c2-1 6-1 8 0"/>',doctor:'<circle cx="12" cy="7" r="4"/><path d="M4 21c1-7 15-7 16 0M9 15v3M9 18h3"/>',plug:'<path d="M8 2v6M16 2v6M5 8h14v4c0 6-14 6-14 0zM12 17v5"/>',flask:'<path d="M9 2h6M10 2v7L4 20h16L14 9V2M7 15h10"/>',heart:'<path d="M12 21C2 14 1 9 3 6c3-4 8-2 9 1 1-3 6-5 9-1 2 3 1 8-9 15z"/>',tgt:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',wall:'<path d="M2 4h20v16H2zM2 9.500h20M2 15h20M9 4v5.500M16 4v5.500M5 9.500V15M12 9.500V15M19 9.500V15M9 15v5M16 15v5"/>',ear:'<path d="M6 9c0-9 13-9 13 0 0 5-5 5-5 9 0 4-6 4-6 0M10 9c0-3 5-3 5 0 0 2-3 2-3 5"/>',fix:'<path d="M14 7c0-4 4-6 7-4l-4 3 2 3 4-2c0 5-4 7-7 5L6 21l-3-3 9-9z"/>'};
+const ico=(n,k=0)=>`<svg class="zi k${k}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+/* أدوات الرسم */
+const DR=(h,s,alt,w=320)=>`<svg class="dr" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${s}</svg>`,
+ bx=(x,y,w,h,k=0,d='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="b k${k} ${d}"/>`,
+ tx_=(x,y,t,s=15,k='')=>`<text x="${x}" y="${y}" font-size="${s}" class="${k}">${t}</text>`,
+ gi=(n,x,y,s=34,k=0)=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/24})" class="g k${k}">${IC[n]}</g>`,
+ ar=(x1,y1,x2,y2,k=0,d='')=>{const a=Math.atan2(y2-y1,x2-x1),p=q=>`${(x2-9*Math.cos(a+q)).toFixed(1)} ${(y2-9*Math.sin(a+q)).toFixed(1)}`;return `<path class="a k${k} ${d}" d="M${x1} ${y1}L${x2} ${y2}"/><path class="a k${k}" d="M${p(.5)}L${x2} ${y2}L${p(-.5)}"/>`},
+ ln=(d,k=0,c='')=>`<path class="a k${k} ${c}" d="${d}"/>`;
+/* أشكال البلوكات */
+const Z={
+ st:o=>`<ol class="zs">${o.i.map(([i,t,d,w],n)=>`<li>${ico(i,n%5)}<div>${w?`<em>${w}</em>`:''}<b>${n+1}. ${t}</b><p>${d}</p></div></li>`).join('')}</ol>`,
+ cd:o=>`<ul class="zc${o.w?' w':''}">${o.i.map(([i,t,d,e],n)=>`<li>${i.length>12?i:ico(i,n%5)}<b>${t}</b>${d?`<p>${d}</p>`:''}${e?`<small>${e}</small>`:''}</li>`).join('')}</ul>`,
+ vs:o=>`<div class="zv">${o.i.map(([i,t,l,k])=>`<div class="k${k}">${ico(i,k)}<b>${t}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ dr:o=>o.d+(o.c?`<p class="zp">${o.c}</p>`:''),
+ tb:o=>`<div class="zt">${o.i.map(([i,t,...c],n)=>`<div>${ico(i,n%5)}<b>${t}</b>${c.map((x,j)=>`<p><i>${o.h[j]}:</i> ${x}</p>`).join('')}</div>`).join('')}</div>`,
+ eq:o=>`<div class="zq">${o.i.map(x=>/^[=×÷]$/.test(x)?`<i>${x}</i>`:`<b>${x}</b>`).join('')}</div>${o.c?`<p class="zp">${o.c}</p>`:''}`,
+ pre:o=>`<pre class="zj" dir="ltr">${o.d}</pre>${o.c?`<p class="zp">${o.c}</p>`:''}`};
+const visual=id=>VS[id].map(o=>o.k==='key'?`<div class="zk">${ico('bulb',1)}<p><b>الخلاصة:</b> ${o.t}</p></div>`:`<section class="z"><h2>${o.t}${o.e?`<span class="en" lang="en">${o.e}</span>`:''}</h2>${o.p?`<p>${o.p}</p>`:''}${Z[o.k](o)}${o.n?`<p class="zn">${o.n}</p>`:''}</section>`).join('');
+const mini=(s)=>`<svg class="mn" viewBox="0 0 120 70" aria-hidden="true">${s}</svg>`,bl=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/>`,B='#1c3fae',GR='#c3cad8',RD='#c4182a';
+const VS={
+'1-1':[
+ {t:'خمس مراحل',e:'History of IT',k:'st',i:[['room','الحواسيب الأولى','إنياك شغال بالصمامات المفرغة ومالي أوضة. للجيش والحسابات العلمية.','الأربعينات للستينات'],['pc','الحاسب الشخصي','الناس العادية بدأت تستخدم الكمبيوتر.','السبعينات والتمانينات'],['globe','الإنترنت والويب','الإنترنت بقى تجاري، والمعلومات والإيميل وصلوا للعالم.','التسعينات'],['phone','الهواتف الذكية','الآيفون وغيره: الإنترنت بقى في جيبك.','من سنة 2000'],['cloud','الحوسبة السحابية','بيانات ضخمة وذكاء اصطناعي، وتكنولوجيا بتوصلك كخدمة.','من 2010 لدلوقتي']],n:'مع كل مرحلة الأجهزة بتصغر وبتترابط أكتر.'},
+ {t:'قانون مور',e:"Moore's Law",k:'dr',d:DR(190,[[275,14,'1','دلوقتي'],[200,28,'2','بعد سنتين'],[125,56,'4','بعد 4'],[48,112,'8','بعد 6']].map(([x,h,n,l],i)=>`<rect class="b k${i}" x="${x-24}" y="${150-h}" width="48" height="${h}" rx="4"/>`+tx_(x,150-h-8,n+'×',17,'h')+tx_(x,172,l,14)).join('')+ln('M8 151h304'),'أعمدة بتتضاعف: 1 ثم 2 ثم 4 ثم 8 كل سنتين'),c:'عدد الترانزستورات على الشريحة بيتضاعف تقريبًا كل سنتين. دي ملاحظة لاتجاه، مش قانون فيزيا.'},
+ {t:'التصغير بقى أصعب',k:'vs',i:[['warn','المشكلة',['تيارات بتتسرب من المكونات الصغيرة','النفق الكمومي: إلكترونات بتعدّي من مكان مقفول'],1],['bulb','الحل',['أكتر من نواة على نفس الشريحة','معالجة متوازية','شرايح متصممة لشغلانة معينة'],2]]},
+ {t:'خمس تغيرات في المجتمع',e:'Social change',k:'cd',i:[['chat','التواصل الاجتماعي','بتنشر وتشارك بسرعة'],['cart','التجارة الإلكترونية','بيع وشرا على الإنترنت'],['home','العمل عن بُعد','شغلك من البيت'],['cap','التعلم عبر الإنترنت','الدرس بيجيلك'],['card','الدفع غير النقدي','بطاقة، أو تطبيق، أو QR']]},
+ {t:'القيادة الذاتية والحوسبة الطرفية',e:'Edge computing',k:'dr',d:DR(150,gi('car',235,70,92,3)+tx_(235,132,'القرار هنا، فورًا',16,'h')+gi('cloud',52,58,62,0)+tx_(52,108,'السحابة بعيدة',14)+ar(178,60,98,60,1,'ds')+tx_(138,46,'تأخير',15,'r'),'العربية بتاخد القرار جواها من غير ما تستنى السحابة'),c:'الكاميرات والمستشعرات بتشوف الطريق، والعربية بتعالج البيانات في مكانها عشان الثانية بتفرق في السلامة.'},
+ {t:'الواقع المعزز والافتراضي',e:'AR, VR',k:'vs',i:[['phone','الواقع المعزز AR',['العالم الحقيقي قدامك','وبتتضاف عليه حاجات رقمية'],3],['vr','الواقع الافتراضي VR',['عالم رقمي كامل حواليك','الكمبيوتر هو اللي عامله'],4]]},
+ {t:'الحوسبة الكمومية',e:'Quantum computing',k:'dr',d:DR(130,`<circle class="b k0" cx="240" cy="50" r="32"/>`+tx_(240,59,'1',28,'h')+tx_(240,108,'البت: 0 أو 1',15)+`<circle class="b k4" cx="80" cy="50" r="32"/><path class="a k4" d="M52 60c14 14 42 14 56 0M56 36c12-12 36-12 48 0"/>`+tx_(80,58,'0 و 1',18,'h')+tx_(80,108,'الكيوبت: تراكب',15),'البت حالة واحدة والكيوبت بيستخدم التراكب'),c:'ممكن تتفوق في أنواع معينة من المسائل، بس مش بديل لكل الكمبيوترات.'},
+ {k:'key',t:'كل مرحلة ضافت جهاز جديد، وغيّرت معاه طريقة تواصلنا وشغلنا وتجارتنا.'}],
+'1-2':[
+ {t:'يعني إيه ذكاء اصطناعي؟',e:'AI',p:'أنظمة كمبيوتر بتعمل مهام زي:',k:'cd',i:[['mic','التعرف على الكلام'],['img','التعرف على الصور'],['lang','الترجمة'],['chart','التنبؤ ودعم القرار'],['pen','توليد محتوى']],n:'أغلب الأنظمة دلوقتي ضيقة النطاق: كل نظام معمول لمهمة محددة.'},
+ {t:'قواعد ولا أمثلة؟',k:'vs',i:[['pen','البرمجة العادية',['إنت بتكتب كل قاعدة بإيدك','«لو الرسالة فيها كلمة كذا، امسحها»'],0],['brain','التعلم الآلي',['بتديله أمثلة كتير','وهو بيطلّع النمط لوحده'],2]]},
+ {t:'العلاقة بينهم',k:'dr',d:DR(305,[[150,155,143,0],[172,124,118,2],[196,92,90,3],[222,62,48,1]].map(([y,a,b,k])=>`<ellipse class="b k${k}" cx="160" cy="${y}" rx="${a}" ry="${b}"/>`).join('')+tx_(160,36,'الذكاء الاصطناعي',17,'h')+tx_(160,83,'التعلم الآلي',17,'h')+tx_(160,138,'التعلم العميق',16,'h')+tx_(160,219,'الذكاء',15,'h')+tx_(160,239,'التوليدي',15,'h'),'دواير جوه بعض من الأوسع للأضيق'),c:'من الأوسع للأكثر تخصصًا. ده رسم مبسّط، مش احتواء صارم في كل حالة.'},
+ {t:'الأربعة بأمثلة',k:'tb',h:['بيعمل إيه','مثال'],i:[['bot','الذكاء الاصطناعي','المجال الواسع كله','الترجمة والتعرف على الكلام'],['chart','التعلم الآلي','بيتعلم أنماط من البيانات','كشف الرسايل المزعجة'],['brain','التعلم العميق','شبكات عصبية بطبقات كتير','تحليل الصور'],['pen','الذكاء التوليدي','بيطلّع محتوى جديد','ChatGPT']]},
+ {t:'الشبكة العصبية الاصطناعية',e:'Neural network',k:'dr',d:(()=>{const L=[[232,[40,80,120]],[165,[25,62,98,135]],[98,[25,62,98,135]],[44,[80]]];let e='',n='';L.forEach(([x,ys],i)=>{ys.forEach(y=>{if(L[i+1])L[i+1][1].forEach(y2=>e+=ln(`M${x} ${y}L${L[i+1][0]} ${y2}`,0,'th'));n+=`<circle class="b k${[3,0,0,2][i]}" cx="${x}" cy="${y}" r="11"/>`})});return DR(185,e+n+gi('img',290,80,44,3)+ar(266,80,248,80)+tx_(290,122,'صورة',14)+tx_(44,112,'«قطة»',16,'h')+tx_(232,172,'دخل',14)+tx_(132,172,'طبقات مخفية',14)+tx_(44,172,'نتيجة',14),'صورة بتدخل شبكة من طبقات وبتطلع نتيجة')})(),c:'وحدات مترابطة، فكرتها من خلايا المخ بشكل مبسّط. في التدريب الأوزان بتتغير لحد ما النتيجة تتحسن.'},
+ {t:'الذكاء التوليدي بيطلّع',e:'Generative AI',k:'cd',i:[['doc','نصوص'],['img','صور'],['note','صوت'],['code','برمجيات']]},
+ {k:'key',t:'الذكاء الاصطناعي هو المجال الواسع، وجواه التعلم الآلي والتعلم العميق، وأغلب التوليدي مبني على التعلم العميق.'}],
+'1-3':[
+ {t:'في حياتك اليومية',e:'Daily life',k:'cd',w:1,i:[['star','أنظمة التوصية','بتتوقع اللي هيعجبك من سلوكك','يوتيوب، أمازون، سبوتيفاي'],['mic','المساعد الصوتي','بيسمع الأمر ويفهمه وينفذه','سيري، مساعد جوجل'],['lang','الترجمة الآلية','بتترجم النص لوحدها','Google Translate, DeepL'],['face','التعرف على الوجه','بيلاقي الوش ويعرف صاحبه','فتح الموبايل']]},
+ {t:'في الصناعة',e:'Industry',k:'cd',w:1,i:[['med','الرعاية الصحية','تشخيص من صور الأشعة، ودعم اكتشاف الأدوية'],['wheat','الزراعة','توقع ميعاد الحصاد، وكشف الآفات'],['fab','التصنيع','فحص الجودة، وصيانة قبل العطل'],['truck','اللوجستيات','أحسن طريق للتوصيل']]},
+ {t:'شاطر في إيه، ونحذر من إيه؟',k:'vs',i:[['ok','شاطر في',['إيجاد الأنماط في بيانات معقدة','التعرف على الصور والصوت والنص','التنبؤ والاحتمالات'],2],['warn','نحذر من',['قرارات أخلاقية فيها تحيز','البيانات الشخصية','قرار كبير مش معروف مين مسؤول عنه','بيانات تدريب ناقصة أو متحيزة','حقوق المؤلف'],1]]},
+ {t:'مشكلتين لازم تعرفهم',k:'cd',w:1,i:[['chat','الهلوسة','معلومة غلط بتتقال بثقة وشكلها مقنع'],['box','الصندوق الأسود','مش عارفين وصل للحكم ده إزاي']]},
+ {t:'مثال: أشعة في مستشفى',k:'dr',d:DR(112,gi('xray',285,42,50,0)+ar(254,42,226,42)+gi('bot',195,42,50,4)+ar(164,42,136,42)+gi('doctor',105,42,50,2)+ar(74,42,54,42)+gi('ok',30,42,40,2)+tx_(285,92,'أشعة',15)+tx_(195,92,'بيلفت النظر',15)+tx_(105,92,'الدكتور بيأكد',15)+tx_(30,92,'قرار',15),'أشعة ثم ذكاء اصطناعي ثم دكتور ثم قرار'),c:'الآلة بتساعد، والقرار النهائي لإنسان.'},
+ {k:'key',t:'الذكاء الاصطناعي شاطر في الأنماط، بس الأخلاق والخصوصية والمسؤولية محتاجة حكم بشري.'}],
+'1-4':[
+ {t:'التحيز بيحصل إزاي؟',e:'Algorithmic bias',k:'st',i:[['users','بيانات مش متوازنة','فئة بياناتها قليلة، أو ظلم قديم متسجل.'],['bot','النظام بيتعلمها','بيعتبر النمط ده هو الصح.'],['scale','نتيجة مش عادلة','توظيف بيفضّل فئة، أو كاميرا بتغلط أكتر مع ناس معينة.']]},
+ {t:'أسباب التحيز',k:'cd',i:[['db','بيانات التدريب','ناقصة أو مش ممثلة للواقع'],['tgt','متغير غلط','اخترنا عامل مش مناسب'],['eye','متغير بديل','عامل بيدل على صفة محمية من غير ما نقولها'],['gear','تصميم النموذج','المشكلة في البناء نفسه']]},
+ {t:'قضايا الخصوصية',e:'Privacy',k:'cd',w:1,i:[['face','المراقبة بالوجه','كاميرات بتتعرف على الناس في الشارع وتتبعهم'],['db','جمع البيانات بالجملة','سلوكك على الإنترنت بيتجمع ويتحلل']]},
+ {t:'الذكاء القابل للتفسير',e:'XAI',k:'dr',d:DR(170,tx_(290,48,'طلب',15)+ar(268,43,232,43)+`<rect x="138" y="14" width="90" height="58" rx="6" fill="#1d2b57"/><text x="183" y="54" font-size="30" class="wt">؟</text>`+ar(134,43,98,43)+tx_(52,48,'مرفوض، ليه؟',15,'r')+tx_(290,130,'طلب',15)+ar(268,125,232,125)+bx(138,88,90,74,2)+tx_(183,110,'خبرة ✓',14)+tx_(183,130,'مهارة ✗',14)+tx_(183,150,'لغة ✓',14)+ar(134,125,98,125)+tx_(52,122,'مرفوض عشان',14,'g2')+tx_(52,142,'المهارة',14,'g2'),'صندوق أسود مقابل نظام بيوضح الأسباب'),c:'لما نعرف العوامل اللي ورا القرار، نقدر نكتشف الغلط والتحيز.'},
+ {t:'كلمتين الناس بتلخبط بينهم',k:'vs',i:[['search','قابلية التفسير',['السؤال: القرار ده طلع ليه؟','بتشرح العوامل'],0],['scale','المساءلة',['السؤال: مين بيتحاسب عليه؟','بتحدد الجهة المسؤولة'],1]],n:'المسؤولية بتتوزع على المطوّر، والجهة المشغّلة، والمستخدم، حسب النظام والموقف.'},
+ {t:'أربع مبادئ أساسية',e:'Core principles',k:'cd',w:1,i:[['scale','العدالة','مفيش تمييز ظالم ضد حد'],['eye','الشفافية','معلومات واضحة عن النظام وحدوده'],['lock','حماية الخصوصية','نتعامل صح مع البيانات الشخصية'],['user','المساءلة','عارفين مين مسؤول ويتحاسب']]},
+ {k:'key',t:'بيانات متحيزة معناها أحكام متحيزة. اتأكد من التحيز، واعرف القرار طلع ليه، ومين مسؤول عنه.'}],
+'2-1':[
+ {t:'الاتصال الآمن خطوة بخطوة',e:'HTTPS',k:'dr',d:DR(272,gi('web',275,28,42,0)+tx_(275,66,'المتصفح',15,'h')+gi('server',45,28,42,2)+tx_(45,66,'الخادم',15,'h')+ln('M275 76V262M45 76V262',0,'ds')+ar(55,104,265,104,2)+tx_(160,97,'1. الشهادة الرقمية',15)+ar(265,158,55,158,3)+ar(55,166,265,166,3)+tx_(160,149,'2. معاملات المفاتيح',15)+tx_(160,186,'كل طرف بيطلّع مفتاح الجلسة عنده',13)+ar(265,234,55,234,0)+ar(55,242,265,242,0)+tx_(160,225,'3. بيانات متشفرة',15,'h')+gi('lock',160,257,20,0),'رسايل بين المتصفح والخادم'),c:'1 و2 اسمهم مصافحة TLS وبيستخدموا المفتاح العام. 3 بالتشفير المتماثل. مفتاح الجلسة نفسه ما بيتبعتش على الشبكة.'},
+ {t:'نوعين من التشفير',e:'Encryption',k:'vs',i:[['key','المتماثل',['مفتاح واحد للقفل والفتح','سريع','بيحمي بيانات الجلسة'],0],['lock','المفتاح العام',['زوج مفاتيح: عام وخاص','الخاص ما بيخرجش من عند صاحبه','للتحقق والاتفاق على المفاتيح'],3]]},
+ {t:'إثبات إنك إنت',e:'Authentication',p:'المصادقة الثنائية 2FA بتطلب عاملين من نوعين مختلفين، ومتعددة العوامل MFA عاملين أو أكتر.',k:'cd',i:[['brain','المعرفة','حاجة عارفها','كلمة المرور'],['phone','الحيازة','حاجة معاك','موبايل، بطاقة'],['fin','السمات الحيوية','حاجة فيك','بصمة إصبع']],n:'لو كلمة المرور اتسرقت، لسه فيه عامل تاني واقف في الطريق.'},
+ {t:'أمثلة من الواقع',k:'tb',h:['العامل الأول','العامل التاني'],i:[['bld','البنك على الإنترنت','كلمة المرور','كود لمرة واحدة'],['chat','التواصل الاجتماعي','كلمة المرور','رسالة SMS'],['fin','مبنى مؤمّن','بطاقة دخول','بصمة'],['cart','التسوق','كلمة المرور','التحقق من البطاقة']]},
+ {t:'كل تقنية بتحمي من إيه؟',k:'cd',w:1,i:[['lock','التشفير','محدش يقرا الكلام في السكة'],['pen','التوقيع الرقمي','البيانات ما اتغيرتش، ومعروف مين الموقّع'],['doc','الشهادة الرقمية','الموقع ده فعلًا هو صاحب الاسم'],['phone','المصادقة الثنائية','تقلل الدخول غير المصرح بيه']]},
+ {t:'وإنت بتشتري أونلاين',k:'st',i:[['web','بتفتح الموقع','اتصال HTTPS والتشفير شغال.'],['doc','المتصفح بيتأكد','بيراجع الشهادة واسم الموقع.'],['phone','بتسجل دخول','بعاملين مختلفين.'],['cart','بتبعت الطلب','TLS بيحمي سريته وسلامته.']]},
+ {k:'key',t:'مفيش تقنية واحدة بتكفي. الأمان بييجي من التشفير والشهادات والتوقيع والمصادقة مع بعض.'}],
+'2-2':[
+ {t:'جدار الحماية',e:'Firewall',k:'dr',d:DR(150,gi('globe',285,66,48,0)+tx_(285,112,'الإنترنت',15)+gi('wall',160,66,84,1)+tx_(160,130,'قواعد محددة',15)+gi('server',38,38,38,2)+gi('db',38,104,36,1)+ar(255,48,66,42,2)+ar(255,92,212,92,1)+tx_(228,84,'✗',18,'r')+tx_(92,32,'✓',18,'g2'),'طلب بيعدي للخادم وطلب بيتمنع عن قاعدة البيانات'),c:'بيسمح أو يمنع حسب قواعد. مثلًا: يوصّل الناس لخادم الويب، ويمنعهم عن قاعدة البيانات.'},
+ {t:'الشبكة الافتراضية الخاصة',e:'VPN',k:'dr',d:DR(150,gi('home',285,55,46,0)+tx_(285,98,'إنت',15)+`<rect class="b k2" x="82" y="36" width="156" height="38" rx="19"/>`+gi('lock',160,55,24,2)+ar(256,55,240,55,2)+ar(80,55,64,55,2)+gi('bld',36,55,48,3)+tx_(36,98,'المؤسسة',15)+tx_(160,26,'نفق متشفر',15,'h')+gi('eye',160,104,28,1)+tx_(160,138,'المتنصت مش فاهم حاجة',14,'r'),'نفق متشفر بين البيت والمؤسسة'),c:'اتصال خاص ماشي جوه شبكة عامة.'},
+ {t:'بنستخدمها في إيه؟',k:'cd',i:[['home','العمل عن بُعد','تدخل شبكة الشغل بأمان'],['bld','ربط الفروع','مكاتب في أماكن مختلفة'],['globe','واي فاي عام','التنصت بيبقى أصعب']]},
+ {t:'المنطقة المعزولة',e:'DMZ',k:'dr',d:DR(200,bx(216,10,96,150,1)+tx_(264,32,'الإنترنت',15,'h')+gi('users',264,72,40,0)+gi('bug',264,126,34,1)+bx(114,10,86,150,3)+tx_(157,32,'DMZ',16,'h')+gi('web',157,72,38,3)+gi('mail',157,122,36,3)+bx(8,10,90,150,2)+tx_(53,32,'الداخلية',15,'h')+gi('pc',53,72,38,2)+gi('db',53,122,36,2)+`<path d="M208 4v164M106 4v164" stroke="#c4182a" stroke-width="6" stroke-dasharray="14 4"/>`+tx_(208,190,'جدار',14,'r')+tx_(106,190,'جدار',14,'r'),'ثلاث مناطق بينهم جدارين حماية'),c:'خادم الويب والإيميل في النص. لو اتهاجموا، الشبكة الداخلية لسه وراها جدار تاني.'},
+ {t:'الدفاع في العمق',e:'Defense in depth',k:'dr',d:DR(268,[[4,4,312,260,1,'1. المدخل: جدار حماية'],[24,42,272,208,3,'2. المسار: VPN'],[44,80,232,156,0,'3. الخوادم: DMZ'],[64,118,192,104,2,'4. الجهاز: مضاد فيروسات']].map(([x,y,w,h,k,t])=>bx(x,y,w,h,k)+tx_(160,y+25,t,15,'h')).join('')+gi('lock',160,176,34,2)+tx_(160,212,'بياناتك',15),'أربع طبقات حوالين البيانات'),c:'لو طبقة وقعت، اللي بعدها بتقلل الخطر.'},
+ {t:'انعدام الثقة',e:'Zero Trust',k:'vs',i:[['wall','الأمان التقليدي',['جوه الشبكة أمان، وبره خطر','بيحمي الحدود بس','مش كفاية مع السحابة والعمل عن بُعد'],1],['search','نهج انعدام الثقة',['مفيش ثقة تلقائية لحد','كل طلب بيتراجع: مين؟ وصلاحياته إيه؟ ومنين؟'],2]]},
+ {k:'key',t:'أقوى أمان هو طبقات فوق بعض، ومن غير ثقة تلقائية في أي حد.'}],
+'2-3':[
+ {t:'الحادث الأمني بيضرب إيه؟',e:'Security incident',k:'cd',i:[['lock','السرية','تسرب المعلومات','بيانات خرجت لبره'],['doc','السلامة','التلاعب بالبيانات','اتعدلت من غير تصريح'],['server','التوافر','انقطاع الخدمة','الموقع وقع من هجوم']],n:'وكمان أي تهديد جدي للتلاتة دول، أو مخالفة لسياسة أمنية.'},
+ {t:'ست مراحل للاستجابة',e:'Incident response',k:'st',i:[['doc','التحضير','خطة وفريق جاهزين من قبلها.'],['search','الاكتشاف','تتأكد إن فيه حادث فعلًا.'],['shield','الاحتواء','تعزل الجزء المصاب عشان ما ينتشرش.'],['bug','إزالة التهديد','تمسح البرنامج الخبيث وتقفل الثغرة.'],['loop','الاستعادة','ترجّع الخدمة، ممكن من نسخة احتياطية سليمة.'],['cap','الدروس المستفادة','توثّق وتحسّن عشان ما يتكررش.']],n:'الترتيب ده عام. ممكن ترجع خطوة لو لقيت بقايا للتهديد.'},
+ {t:'درجة الخطر',e:'Risk',k:'eq',i:['درجة الخطر','=','التأثير','×','الاحتمالية'],c:'التأثير: الضرر قد إيه لو حصل؟ والاحتمالية: ممكن يحصل قد إيه؟'},
+ {t:'مصفوفة المخاطر',k:'dr',d:DR(236,[1,2,3].map(a=>[1,2,3].map(b=>{const s=a*b,x=316-b*76-0,y=8+(3-a)*58;return `<rect class="b" x="${x-14}" y="${y}" width="72" height="54" rx="6" style="fill:${s>8?'#f3a0a4':s>5?'#ffc98f':s>2?'#fff0a8':'#cfe9cf'};stroke:#1d2b57"/>`+tx_(x+22,y+35,s,20,'h')}).join('')).join('')+[['1','قليلة',262],['2','متوسطة',186],['3','عالية',110]].map(q=>tx_(q[2],202,q[1],14)).join('')+tx_(186,226,'الاحتمالية',15,'h')+`<text x="0" y="0" font-size="15" class="h" transform="translate(44 94) rotate(-90)">التأثير</text>`,'شبكة 3 في 3، أعلى درجة 9'),c:'ابدأ بالأحمر: تأثير عالي واحتمالية عالية. الدرجات هنا مثال من 1 لـ3.'},
+ {k:'key',t:'احتوي، ثم شيل السبب، ثم استعد، ثم اتعلم. وابدأ بالخطر اللي تأثيره × احتماليته أعلى.'}],
+'3-1':[
+ {t:'تطبيق الويب',e:'Web app',p:'تطبيق بتستخدمه غالبًا من المتصفح، وفيه منه بيتثبّت كمان. زي:',k:'cd',i:[['play','الفيديو'],['cart','التسوق'],['mail','البريد'],['globe','الخرائط']]},
+ {t:'ثلاث طبقات',e:'Three layers',k:'dr',d:DR(178,bx(222,14,92,104,0)+gi('web',268,52,46,0)+tx_(268,98,'الأمامية',15,'h')+bx(114,14,92,104,3)+gi('gear',160,52,46,3)+tx_(160,98,'الخلفية',15,'h')+bx(6,14,92,104,2)+gi('db',52,52,46,2)+tx_(52,98,'البيانات',15,'h')+ar(268,134,58,134,0)+tx_(160,152,'الطلب رايح',14)+ln('M52 122v10M268 122v10',0,'th')+ar(52,164,262,164,2),'ثلاث طبقات والطلب ماشي بينهم والرد راجع'),c:'الأمامية بتعرض وتستقبل. الخلفية بتعالج وتقرر على الخادم. وطبقة البيانات بتخزن وترجّع.'},
+ {t:'لما تدوّر على منتج',k:'st',i:[['search','بتكتب في البحث','الأمامية بتاخد الكلمة.'],['server','بتبعتها','من الأمامية للخلفية.'],['db','بتسأل البيانات','الخلفية بتطلب المنتجات المطابقة.'],['box','بترجع النتايج','من البيانات للخلفية.'],['gear','بتجهزها','الخلفية بترتبها للعرض.'],['web','بتظهر قدامك','الأمامية بترسمها على الشاشة.']]},
+ {t:'نفس الطبقات في كل خدمة',k:'tb',h:['الأمامية','الخلفية','البيانات'],i:[['play','موقع فيديو','شاشة التشغيل والبحث','الترشيحات وعدد المشاهدات','الفيديوهات وسجل المشاهدة'],['chat','تواصل اجتماعي','الخط الزمني والنشر','مين يشوف البوست، والإشعارات','البوستات والمتابعات والرسايل'],['cart','متجر إلكتروني','المنتجات وسلة الشرا','المخزون والدفع','المنتجات والطلبات والعملاء']]},
+ {k:'key',t:'واجهة بتعرض، وخلفية بتعالج، وبيانات بتتخزن. تقريبًا كل خدمة على الإنترنت مبنية كده.'}],
+'3-2':[
+ {t:'العميل والخادم',e:'Client, server',k:'dr',d:DR(170,gi('pc',280,34,40,0)+gi('phone',280,86,38,0)+gi('pc',280,138,40,0)+gi('server',48,82,66,2)+tx_(48,138,'الخادم',16,'h')+ar(250,40,96,72,0)+ar(250,82,96,82,0)+ar(250,132,96,96,0)+tx_(165,36,'طلب',16,'h')+ar(96,112,240,146,2)+tx_(150,152,'استجابة',16,'g2'),'أكتر من عميل بيطلبوا من خادم واحد'),c:'العميل بيطلب (متصفح أو تطبيق)، والخادم بيعالج ويرد.'},
+ {t:'HTTP ولا HTTPS؟',k:'vs',i:[['eye','HTTP',['الكلام مكشوف في السكة','ممكن حد يقراه أو يغيّره'],1],['lock','HTTPS',['نفسه HTTP بس جوه اتصال TLS','سرية وسلامة وتأكد من الخادم','العنوان بيبدأ بـ https'],2]]},
+ {t:'نوع الطلب',e:'Request method',k:'vs',i:[['search','GET',['هات بيانات','فتح صفحة أو نتايج بحث'],0],['pen','POST',['خد البيانات دي عالجها','تسجيل دخول أو إرسال نموذج'],3]]},
+ {t:'رمز الرد',e:'Status codes',k:'cd',i:[['ok','200','تمام، الطلب نجح'],['search','404','الصفحة دي مش موجودة'],['warn','500','خطأ جوه الخادم']]},
+ {t:'واجهة برمجة التطبيقات',e:'API',k:'dr',d:DR(112,gi('phone',285,42,48,0)+tx_(285,92,'تطبيقك',15)+bx(112,16,96,52,3)+gi('plug',138,42,26,3)+tx_(178,48,'API',18,'h')+gi('cloud',38,42,56,2)+tx_(38,92,'خدمة تانية',15)+ar(256,34,214,34,0)+ar(214,52,256,52,2)+ar(106,34,72,34,0)+ar(72,52,106,52,2),'تطبيق بيكلم خدمة تانية من خلال واجهة برمجة'),c:'قواعد واضحة تخلي برنامج يطلب بيانات أو وظيفة من برنامج تاني.'},
+ {t:'شكل البيانات',e:'JSON',k:'pre',d:'{\n  "city": "Cairo",\n  "temp": 24,\n  "days": ["Sat", "Sun"]\n}',c:'نص بسيط: اسم وقيمته، وأغلب لغات البرمجة بتفهمه.'},
+ {k:'key',t:'العميل بيطلب بـ GET أو POST، والخادم بيرد برمز حالة وبيانات، غالبًا JSON من خلال API.'}],
+'3-3':[
+ {t:'الصفحة زي المبنى',k:'cd',i:[[mini(bl(20,8,60,8,GR)+bl(20,22,80,5,GR)+bl(20,32,80,5,GR)+bl(20,46,34,14,GR)),'HTML','البنية: عناوين وفقرات وصور وروابط','هيكل المبنى'],[mini(`<rect x="8" y="2" width="104" height="66" rx="5" fill="#dbe8ff"/>`+bl(20,8,60,9,B)+bl(20,23,80,5,'#7d93c9')+bl(20,32,80,5,'#7d93c9')+`<rect x="20" y="45" width="38" height="16" rx="8" fill="#ffd23f"/>`),'CSS','المظهر: ألوان وتخطيط وخطوط','الديكور'],[mini(`<rect x="8" y="2" width="104" height="66" rx="5" fill="#dbe8ff"/><rect x="14" y="40" width="42" height="18" rx="9" fill="#ffd23f"/><path d="M42 48l4 16 4-6 7-1z" fill="${B}"/><rect x="60" y="8" width="46" height="24" rx="6" fill="#fff" stroke="${RD}" stroke-width="2"/><path d="M72 20l5 5 10-10" fill="none" stroke="${RD}" stroke-width="3"/>`),'JavaScript','السلوك: يرد لما تدوس','الكهربا والسباكة']]},
+ {t:'HTML الدلالي',e:'Semantic HTML',k:'dr',d:DR(214,bx(40,6,240,34,0)+tx_(160,29,'&lt;header&gt; أول الصفحة',15,'h')+bx(40,48,240,30,3)+tx_(160,69,'&lt;nav&gt; التنقل',15,'h')+bx(40,86,240,76,2)+tx_(160,130,'&lt;main&gt; المحتوى الرئيسي',15,'h')+bx(40,170,240,34,4)+tx_(160,193,'&lt;footer&gt; آخر الصفحة',15,'h'),'صفحة متقسمة لأجزاء ليها معنى'),c:'كل جزء اسمه بيقول وظيفته.'},
+ {t:'بيفيد في إيه؟',k:'cd',w:1,i:[['ear','إمكانية الوصول','قارئ الشاشة بيفهم الصفحة ويتنقل فيها'],['search','محركات البحث','بتفهم المحتوى أحسن، بس مش ضمان لترتيب أعلى']]},
+ {t:'التصميم المتجاوب',e:'Responsive design',k:'dr',d:DR(150,`<rect class="b k0" x="176" y="14" width="136" height="88" rx="6"/>`+[186,228,270].map(x=>bl(x,26,34,64,'#7d93c9')).join('')+tx_(244,126,'كمبيوتر: 3 أعمدة',14)+`<rect class="b k3" x="84" y="14" width="70" height="92" rx="6"/>`+bl(92,26,24,68,'#d9a066')+bl(122,26,24,68,'#d9a066')+tx_(119,126,'تابلت: 2',14)+`<rect class="b k2" x="16" y="14" width="44" height="92" rx="6"/>`+[26,50,74].map(y=>bl(22,y,32,18,'#7fb98f')).join('')+tx_(38,126,'موبايل: 1',14),'نفس الصفحة بتظبط على 3 مقاسات'),c:'ناس كتير بتفتح من الموبايل، فبنبدأ بالشاشة الصغيرة. ده اسمه الأولوية للجوال.'},
+ {t:'أطر العمل والمكتبات',e:'Frameworks',p:'أجزاء جاهزة، عشان ما تبدأش من الصفر.',k:'cd',i:[['box','React','مكتبة: واجهة من مكونات بتستخدمها تاني'],['bulb','Vue','بسيط، وتبني بيه حتة حتة'],['server','Next.js','مبني على React، وبيشتغل على الخادم كمان']]},
+ {k:'key',t:'HTML بيبني، وCSS بيزيّن، وJavaScript بيحرّك. والدلالي والمتجاوب بيخلوا الصفحة لكل الناس وكل الشاشات.'}],
+'4-1':[
+ {t:'خمس وسائط',e:'Media types',k:'tb',h:['بتنقل','الاتجاه','مميزة في'],i:[['tv','التلفزيون','فيديو وصوت','واحد','جمهور كبير في نفس اللحظة'],['radio','الراديو','صوت','واحد','تسمعه وإنت ماشي أو بتشتغل'],['news','الصحيفة','نص وصور','واحد','ورق بيفضل، ومن غير إنترنت'],['web','الموقع','كله','واحد أساسًا، وممكن اتنين','بيتحدّث في أي وقت'],['chat','التواصل الاجتماعي','كله','اتنين','انتشار سريع ومشاركة']]},
+ {t:'اتجاه ولا اتجاهين؟',k:'dr',d:DR(112,gi('tv',290,42,40,1)+ar(262,42,218,42,1)+gi('users',194,42,40,0)+tx_(242,92,'اتجاه واحد',16,'h')+gi('phone',132,42,38,2)+ar(110,34,68,34,2)+ar(68,52,110,52,2)+gi('users',42,42,40,0)+tx_(87,92,'اتجاهين',16,'h'),'التلفزيون بيبعت بس، والتواصل بيبعت ويستقبل')},
+ {t:'الموقع الإلكتروني',e:'Website',k:'vs',i:[['ok','نقاط القوة',['نص وصور وفيديو مع بعض','بيتحدّث في أي وقت','توصله من أي مكان','تفاعل بالنماذج والتعليقات','من المتصفح على طول'],2],['warn','القيود',['محتاج شبكة في الغالب','لازم الزائر هو اللي يفتحه','السرعة على حسب الجهاز والشبكة'],1]]},
+ {t:'اختار حسب الغرض',e:'Choosing media',k:'tb',h:['الأنسب','ليه'],i:[['users','توصل لناس كتير مرة واحدة','التلفزيون وإعلانات التواصل','انتشار واسع'],['doc','تفاصيل كتير','الموقع','صفحات وأقسام منظمة'],['mail','أشخاص محددين','الإيميل والرسايل المباشرة','بتوصل لكل واحد لوحده'],['chat','الناس تنقل لبعض','التواصل الاجتماعي','المشاركة بمزاجهم']]},
+ {t:'والأقوى تجمع بينهم',k:'st',i:[['tv','إعلان تلفزيون','بيلفت نظر ناس كتير.'],['web','الموقع','فيه كل التفاصيل.'],['chat','التواصل الاجتماعي','الناس بتشير المعلومة.']]},
+ {k:'key',t:'مفيش وسيلة أحسن في كل حاجة. اختار على حسب الغرض والجمهور، واجمع بينهم.'}],
+'4-2':[
+ {t:'شخصية المستخدم',e:'Persona',p:'تمثيل لنوع من المستخدمين، مبني على بحث قد ما نقدر. مثال:',k:'cd',i:[['user','سلمى','طالبة بتذاكر من الموبايل'],['tgt','هدفها','تراجع الدرس قبل الامتحان بسرعة'],['warn','مشكلتها','الصفحات الطويلة بتتوهها'],['clock','سياقها','في المواصلات ونت ضعيف']],n:'السن والوظيفة بنكتبهم بس لو هيفرقوا في التصميم.'},
+ {t:'المخطط الهيكلي',e:'Wireframe',k:'dr',d:DR(196,`<rect class="b" x="176" y="8" width="136" height="150" rx="6" style="fill:#fff;stroke:#566079"/><path d="M186 40h116v44H186zM186 40l116 44M302 40l-116 44M186 98h70M186 110h90M186 122h60M262 136h40v14h-40zM186 18h40v12h-40z" fill="none" stroke="#566079" stroke-width="2"/>`+ar(168,84,148,84,1)+`<rect class="b k0" x="8" y="8" width="136" height="150" rx="6"/>`+bl(18,18,40,12,B)+bl(18,40,116,44,'#7fb98f')+`<circle cx="112" cy="54" r="7" fill="#ffd23f"/><path d="M18 84l34-28 26 22 18-12 38 18z" fill="#2c7a52"/>`+bl(64,96,70,5,B)+bl(44,108,90,5,'#7d93c9')+bl(74,120,60,5,'#7d93c9')+`<rect x="18" y="134" width="46" height="17" rx="8" fill="#ffd23f"/>`+tx_(244,182,'الأول: الأماكن',15,'h')+tx_(76,182,'بعدها: الشكل',15,'h'),'مخطط بسيط ثم تصميم نهائي'),c:'بنتفق على مكان كل حاجة وأولويتها قبل الألوان، عشان النقاش ما يبقاش على الذوق.'},
+ {t:'مبادئ التصميم الأربعة',e:'CRAP',k:'cd',w:1,i:[[mini(bl(14,8,92,16,B)+bl(34,34,72,5,GR)+bl(24,44,82,5,GR)+bl(54,54,52,5,GR)),'التباين','المهم يبان فورًا','عنوان كبير وزرار واضح'],[mini([0,1,2].map(i=>`<circle cx="98" cy="${14+i*21}" r="6" fill="${RD}"/>`+bl(28,11+i*21,60,6,B)).join('')),'التكرار','نفس الشكل في كل صفحة','نفس لون وخط العناوين'],[mini(bl(46,8,60,8,B)+bl(26,24,80,6,GR)+bl(56,38,50,6,GR)+bl(36,52,70,6,GR)+`<path d="M108 2v66" stroke="${RD}" stroke-width="2" stroke-dasharray="4 3"/>`),'المحاذاة','كله على خط واحد','في العربي من اليمين'],[mini([10,68].map(x=>bl(x,6,42,34,'#7fb98f')+bl(x+10,45,32,6,B)+bl(x+20,56,22,6,RD)).join('')),'التقارب','القريب من بعضه مجموعة','صورة المنتج واسمه وسعره']]},
+ {t:'التصميم المتمحور حول المستخدم',e:'UCD',k:'st',i:[['user','افهم','محتاج إيه؟ وفي أنهي ظروف؟'],['doc','نظّم','رتّب المعلومات.'],['pen','صمّم','اعمل الحل.'],['flask','اختبر','خلّي مستخدمين حقيقيين يجربوه.'],['loop','كرّر','حسّن وارجع تاني.']]},
+ {t:'هدفين للتصميم الجيد',k:'cd',w:1,i:[['ok','قابلية الاستخدام','تخلّص مهمتك بسهولة'],['heart','إمكانية الوصول','الأشخاص ذوي الإعاقة يقدروا يستخدموا الموقع']]},
+ {k:'key',t:'ابدأ بالمستخدم، ثم المخطط قبل الشكل، ثم المبادئ الأربعة. وكل قرار يكون في صالح المستخدم.'}],
+'4-3':[
+ {t:'نوعين من التقييم',e:'Qualitative, quantitative',k:'vs',i:[['chat','النوعي: ليه؟',['بيفهم تجربة المستخدم وأسبابها','اختبار قابلية الاستخدام: بتراقبه وهو بيستخدم','المقابلات: بتسمع رأيه'],3],['chart','الكمي: كام؟',['بيقيس السلوك بالأرقام','تحليلات الويب','اختبار A/B'],0]]},
+ {t:'مؤشرات تحليلات الويب',e:'Web analytics',k:'cd',w:1,i:[['eye','مشاهدات الصفحة PV','كل مرة الصفحة اتفتحت. 10 مشاهدات ممكن يكونوا 3 أشخاص.'],['no','معدل الارتداد','مؤشر لضعف التفاعل. حسابه بيختلف من أداة للتانية، ومش بيقولك السبب.'],['tgt','معدل التحويل CVR','نسبة اللي عملوا المطلوب، زي تسجيل أو شراء.']]},
+ {t:'مثال على معدل التحويل',k:'eq',i:['5 اشتروا','÷','100 زيارة','=','5%'],c:'لازم تقول قسمت على إيه: زيارات ولا أشخاص؟'},
+ {t:'التقييم الإرشادي',e:'Heuristic evaluation',p:'خبراء بيراجعوا الواجهة على قواعد عملية. ده تقييم نوعي.',k:'cd',i:[['loop','الاتساق','نفس الشكل والخطوات في كل الموقع'],['shield','منع الأخطاء','التصميم يصعّب إنك تغلط'],['clock','وضوح حالة النظام','«جاري التحميل»، ورسالة خطأ واضحة']]},
+ {t:'الاتنين مع بعض',k:'dr',d:DR(118,gi('chart',275,40,50,0)+tx_(275,92,'إيه اللي بيحصل',15,'h')+tx_(218,50,'+',30,'r')+gi('chat',160,40,50,3)+tx_(160,92,'ليه بيحصل',15,'h')+tx_(103,50,'=',30,'r')+gi('bulb',46,40,50,2)+tx_(46,92,'تعرف تصلّح',15,'h'),'أرقام زائد كلام الناس يساوي فهم')},
+ {k:'key',t:'الأرقام بتقولك إيه اللي بيحصل، والناس بتقولك ليه. استخدم الاتنين.'}],
+'4-4':[
+ {t:'دورة PDCA',k:'dr',d:DR(262,`<circle class="b" cx="160" cy="130" r="76" style="fill:none;stroke:#1c3fae;stroke-dasharray:88 31.400;stroke-dashoffset:-16"/>`+[[160,54,0,'خطّط','Plan'],[84,130,3,'نفّذ','Do'],[160,206,2,'تحقّق','Check'],[236,130,1,'تصرّف','Act']].map(([x,y,k,t,e])=>`<circle class="b k${k}" cx="${x}" cy="${y}" r="42"/>`+tx_(x,y+2,t,18,'h')+tx_(x,y+21,e,13)).join('')+gi('loop',160,130,34,0),'دايرة من أربع خطوات'),c:'لف مع الدايرة من «خطّط»، ولما تخلص ابدأ من الأول.'},
+ {t:'مثال: نموذج تسجيل',k:'st',i:[['tgt','خطّط','نرفع اللي بيكمّلوا التسجيل من 40% لـ50%.'],['fix','نفّذ','نغيّر تصميم الصفحة.'],['chart','تحقّق','نقيس تاني ونقارن بالأول والهدف.'],['ok','تصرّف','نجح؟ نعتمده. ما نجحش؟ نراجع الخطة.']]},
+ {t:'التفكير التصميمي',e:'Design thinking',k:'st',i:[['heart','التعاطف','افهم المستخدم: راقب واسأل.'],['search','التعريف','حدد المشكلة بوضوح.'],['bulb','توليد الأفكار','اكتب حلول كتير.'],['box','النموذج الأولي','اعمل نسخة سريعة.'],['flask','الاختبار','خلّي الناس تجرّب واسمع منها.']],n:'مش خط واحد: بعد الاختبار ممكن ترجع للتعاطف أو التعريف.'},
+ {t:'اختبار A/B',k:'dr',d:DR(210,gi('users',160,28,46,0)+tx_(160,68,'الزوار بيتقسموا عشوائي',14)+ar(140,76,96,94)+ar(180,76,224,94)+[[232,'A','#c4182a',30],[88,'B','#1c3fae',52]].map(([x,t,c,w])=>`<rect class="b" x="${x-52}" y="98" width="104" height="66" rx="6" style="fill:#fff;stroke:#1d2b57"/>`+tx_(x+36,119,t,17,'h')+`<rect x="${x-32}" y="130" width="64" height="22" rx="11" fill="${c}"/><text x="${x}" y="146" font-size="14" class="wt">اشتري</text><rect x="${x-50}" y="174" width="100" height="10" rx="5" fill="#e3e8f2"/><rect x="${x-50}" y="174" width="${w}" height="10" rx="5" fill="${c}"/>`+tx_(x,203,`${w} نقرة من 100`,14)).join(''),'نسختين بزرار مختلف ونتيجة كل واحدة'),c:'تجربة بتقارن نسختين بمقياس واحد متحدد قبلها. الأرقام هنا مثال.'},
+ {t:'عشان النتيجة تبقى صح',k:'cd',w:1,i:[['tgt','غيّر حاجة واحدة','لو غيّرت كذا حاجة، مش هتعرف أنهي اللي فرقت'],['users','عينة كافية','حدد المقياس الأول، واجمع زوار كفاية قبل ما تحكم']]},
+ {k:'key',t:'مفيش موقع بيطلع مثالي من أول مرة. تغيير، وقياس، وتكرار.'}]};
+function lesson(l){
+  const i=L.indexOf(l),a=L[i-1],b=L[i+1],c=CH[l.id[0]-1],v=vids(l.id),lv=LOCAL[l.id],V=$('lesson-view');
+  V.innerHTML=`<header class="hi"><div><h1 tabindex="-1">${l.t}</h1><small>الفصل ${c[0]}، صفحة ${l.p} في الكتاب${v.length||lv?'':'. الفيديو هينزل قريبًا.'}</small></div><img src="t-up.webp" alt="" width="1020" height="900"></header>
+  ${v.map(([t,id])=>`<a class="vid" data-yt="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span>${PLAY}${t}</span></a>`).join('')}${lv&&!v.length?`<button type="button" class="vid" id="lv"><img src="${lv[1]}" alt=""><span>${PLAY}${lv[0]}</span></button><p class="vc">الصوت: <bdi>elevenlabs.io</bdi></p>`:''}
+  <div class="pg lines">  <div class="wd" role="tablist"><button type="button" role="tab" id="t1" aria-controls="p1">الملخص</button><button type="button" role="tab" id="t2" aria-controls="p2">الأسئلة (${Q[l.id].length})</button></div>
+  <section id="p1" role="tabpanel" aria-labelledby="t1">${visual(l.id)}<button type="button" class="btn" id="toq">حل أسئلة الدرس</button></section>
+  <section id="p2" role="tabpanel" aria-labelledby="t2"></section>
+  <nav class="nx" aria-label="التنقل بين الدروس">${a?`<a class="lnk" href="#lesson-${a.id}">الدرس السابق</a>`:''}${b?`<a class="lnk" href="#lesson-${b.id}">الدرس التالي</a>`:''}</nav></div>`;
+  let at=1;const tab=n=>{at=n;for(const k of[1,2]){$('t'+k).setAttribute('aria-selected',k===n);$('t'+k).tabIndex=k===n?0:-1;$('p'+k).hidden=k!==n}};
+  for(const k of[1,2])$('t'+k).onclick=()=>tab(k);$('toq').onclick=()=>{tab(2);V.querySelector('.wd').scrollIntoView()};
+  V.querySelector('.wd').onkeydown=e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){tab(3-at);$('t'+at).focus()}};
+  tab(1);
+  quiz($('p2'),Q[l.id],{next:b?`<a class="btn" href="#lesson-${b.id}">الدرس التالي</a>`:'<a class="btn" href="#exam">امتحان على الكتاب</a>',onEnd(){if(!done.includes(l.id)){done.push(l.id);ls.set(KEY,done);rail()}}});
+  if($('lv'))$('lv').onclick=async e=>{const b=e.currentTarget,f=document.createElement('video'),sp=b.querySelector('span');f.controls=f.autoplay=f.playsInline=true;f.className='vid';f.poster=lv[1];f.title=lv[0];
+    try{if(lv[2].length>1){b.disabled=true;sp.textContent='الفيديو بيحمّل…';const p=await Promise.all(lv[2].map(async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.blob()}));f.src=URL.createObjectURL(new Blob(p,{type:'video/mp4'}))}else f.src=lv[2][0];b.replaceWith(f);f.focus()}
+    catch{b.disabled=false;sp.textContent='الفيديو ما حمّلش. دوس تاني.'}};
+  if(!/claude/.test(location.hostname))V.querySelectorAll('[data-yt]').forEach(y=>y.onclick=e=>{ /* على الموقع المنشور الفيديو بيشتغل جوه الصفحة */
+    e.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='vid';f.src='https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0';f.title=y.textContent;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';d.append(f);y.replaceWith(d)});
+}
+function exam(){
+  const rad=(n,v,t,c)=>`<label for="${n}${v}"><input type="radio" name="${n}" id="${n}${v}" value="${v}"${c?' checked':''}>${t}</label>`;
+  $('lesson-view').innerHTML=`<header class="hi"><div><h1 tabindex="-1">امتحان على مزاجك</h1><p>أسئلة مختلفة كل مرة، والتصحيح في الآخر.</p></div><img src="t-up.webp" alt="" width="1020" height="900"></header><div class="pg lines"><form class="pick" id="pk"><fieldset><legend>على إيه؟</legend>${rad('c',0,'الكتاب كله',1)}${CH.map(c=>rad('c',c[0],c[1])).join('')}</fieldset><fieldset class="r"><legend>كام سؤال؟</legend>${rad('n',10,'10',1)}${rad('n',20,'20')}${rad('n',30,'30')}</fieldset><button class="btn">ابدأ الامتحان</button></form><div id="pp"></div></div>`;
+  $('pk').onsubmit=e=>{e.preventDefault();const c=+document.querySelector('[name=c]:checked').value,n=+document.querySelector('[name=n]:checked').value;
+    $('pk').hidden=true;quiz($('pp'),mix(L.filter(l=>!c||+l.id[0]===c).flatMap(l=>Q[l.id])).slice(0,n),{late:1,again:route});scrollTo(0,0)};
+}
+const home=()=>{go();$('chs').innerHTML=CH.map(c=>{const m=L.filter(l=>l.id[0]===c[0]),d=m.filter(l=>done.includes(l.id)).length;return `<li><span class="mg no">${c[0]}</span><a href="#ch-${c[0]}"><span>${c[1]}${d===m.length?TK:''}</span><i></i><small>${d?`خلصت ${d} من ${m.length}`:m.length+' دروس'}</small></a></li>`}).join('')};
+function find(t){
+  const k=norm(t),m=L.filter(l=>norm(l.id+' '+l.t+' '+l.s.flat().join(' ')+' '+visual(l.id).replace(/<[^>]+>/g,' ')).includes(k));
+  $('hi').hidden=$('hm').hidden=!!k;$('res').hidden=!k;
+  $('res').innerHTML=!k?'':m.length?`<h2>دروس فيها «${esc(t)}»</h2><ul class="ls">${m.map(l=>row(l).replace(`>${l.id[2]}</span>`,`><bdi>${l.id}</bdi></span>`)).join('')}</ul>`:'<p class="soft">مفيش درس فيه الكلمة دي. جرّب كلمة تانية.</p>';
+}
+function route(){
+  const h=location.hash.slice(1)||'home',ch=/^ch-[1-4]$/.test(h),l=L.find(x=>'lesson-'+x.id===h),x=h==='exam',ls=ch||h==='lessons',pg=l||x?'lesson-view':ls?'lessons':h==='about'?h:'home-view';
+  for(const i of['home-view','lesson-view','lessons','about'])$(i).hidden=i!==pg;
+  $('lesson-view').innerHTML='';LV=l||null;$('gs').value='';find('');
+  if(l)lesson(l);else if(x)exam();else if(ls)list();else if(pg==='home-view')home();
+  navs(ls?'lessons':pg==='home-view'?'home':h);rail();document.title=(l?l.t+' | ':x?'امتحان | ':ls?'الدروس | ':h==='about'?'مين بيشرح؟ | ':'')+'البرمجة ببساطة';
+  scrollTo({top:0,behavior:'instant'});if(ch)$(h).scrollIntoView();
+}
+$('gs').addEventListener('input',e=>{const v=e.target.value.trim();if($('home-view').hidden){history.replaceState(null,'','#home');route();$('gs').value=e.target.value=v}find(v)});
+quiz($('dq'),[DQ],{one:1});addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
