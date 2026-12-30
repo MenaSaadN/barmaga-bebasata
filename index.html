@@ -191,7 +191,10 @@ h1:focus,h2:focus{outline:0}
    مثال:  '1-1': [['من الأربعينات للسحابة وقانون مور','https://youtu.be/XXXXXXXXXXX']],            */
 const VIDEOS = {
 '1-1': [['تاريخ الكمبيوتر وقانون مور','https://youtu.be/z2T-nM-ueNw']],
+'1-2': [['الكمبيوتر بيتعلم إزاي؟','https://youtu.be/hkRvw9DeMqU']],
 };
+/* صورة غلاف الفيديو لكل درس */
+const POSTER = {'1-1':'v11.jpg','1-2':'v12.jpg'};
 
 const CH = [
  ['1','تكنولوجيا المعلومات والمجتمع','من أول كمبيوتر لحد الذكاء الاصطناعي وأخلاقياته.'],
@@ -667,7 +670,7 @@ const VS={
  {k:'key',t:'مفيش موقع بيطلع مثالي من أول مرة. تغيير، وقياس، وتكرار.'}]};
 function lesson(l){
   const i=L.indexOf(l),a=L[i-1],b=L[i+1],c=CH[l.id[0]-1],lv=LOCAL[l.id],v=lv&&/claude/.test(location.hostname)?[]:vids(l.id),V=$('lesson-view');
-  HI(l.t,`<small>الفصل ${c[0]}، صفحة ${l.p} في الكتاب${v.length||lv?'':'. الفيديو هينزل قريبًا.'}</small>`,'l');V.innerHTML=`${v.map(([t,id])=>`<div class="vw"><a class="vid" data-yt="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${lv?`<img src="${lv[1]}" alt="">`:''}<span>${PLAY}${t}</span></a></div>`).join('')}${lv&&!v.length?`<div class="vw"><button type="button" class="vid" id="lv"><img src="${lv[1]}" alt=""><span>${PLAY}${lv[0]}</span></button></div>`:''}
+  HI(l.t,`<small>الفصل ${c[0]}، صفحة ${l.p} في الكتاب${v.length||lv?'':'. الفيديو هينزل قريبًا.'}</small>`,'l');V.innerHTML=`${v.map(([t,id])=>`<div class="vw"><a class="vid" data-yt="${id}" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${POSTER[l.id]?`<img src="${POSTER[l.id]}" alt="">`:''}<span>${PLAY}${t}</span></a></div>`).join('')}${lv&&!v.length?`<div class="vw"><button type="button" class="vid" id="lv"><img src="${lv[1]}" alt=""><span>${PLAY}${lv[0]}</span></button></div>`:''}
   <div class="wd" role="tablist"><button type="button" role="tab" id="t1" aria-controls="p1">الملخص</button><button type="button" role="tab" id="t2" aria-controls="p2">الأسئلة (${Q[l.id].length})</button></div>
   <section id="p1" role="tabpanel" aria-labelledby="t1"><div class="vw sc" id="sc" data-id="${l.id}"><div style="padding-top:${(AH[l.id]/3.4).toFixed(2)}%"></div></div>${visual(l.id)}<p class="nt g gap" data-to="#toq" data-s="1">يلا ورّيني فهمت إيه</p><button type="button" class="btn" id="toq" style="margin-top:0">حل أسئلة الدرس</button>${WEB?`<p><a class="lnk" href="pdf-${l.id}.pdf" download>نزّل الدرس PDF</a></p>`:''}</section>
   <section id="p2" role="tabpanel" aria-labelledby="t2"></section>
